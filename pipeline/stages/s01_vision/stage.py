@@ -22,7 +22,7 @@ from PIL import Image
 
 from pipeline.config import PROMPTS_DIR
 from pipeline.llm.client import call_llm_multimodal
-from pipeline.stages.s05_layer_builder.coord_transform import StageTransform
+from pipeline.stages.s03_builder.coord_transform import StageTransform
 
 log = logging.getLogger(__name__)
 

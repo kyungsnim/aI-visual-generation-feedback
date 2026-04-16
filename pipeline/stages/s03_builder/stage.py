@@ -18,16 +18,12 @@ from pathlib import Path
 from typing import Any
 
 from pipeline.config import VIEWPORT_WIDTH, VIEWPORT_HEIGHT, PLAYBACK_FPS, THEME_DIR
-from pipeline.stages.s04_tts.tts_client import synthesize_batch
 
-from pipeline.stages.s05_layer_builder.coord_transform import StageTransform
-from pipeline.stages.s05_layer_builder.shape_factory import (
-    x_mark, checkmark, circle, underline, annotation_border,
-)
-from pipeline.stages.s05_layer_builder.text_factory import (
-    comment_layer, correction_layer, continuation_layer,
-)
-from pipeline.stages.s05_layer_builder.bundle_builder import build_bundle
+from .tts_client import synthesize_batch
+from .coord_transform import StageTransform
+from .shape_factory import x_mark, checkmark, circle, underline, annotation_border
+from .text_factory import comment_layer, correction_layer, continuation_layer
+from .bundle_builder import build_bundle
 
 log = logging.getLogger(__name__)
 
@@ -41,13 +37,11 @@ _TEXT_GAP = 40
 # 피드백 타입별 색상 -- config.json의 text 설정에서 로드
 def _load_feedback_colors() -> dict[str, str]:
     """테마에서 피드백 타입별 색상을 로드한다."""
-    from pipeline.config import THEME_DIR
     config_path = THEME_DIR / "feedback" / "config.json"
     comment_color = "#4CAF50"
     correction_color = "#EF5350"
     continuation_color = "#42A5F5"
     if config_path.exists():
-        import json
         cfg = json.loads(config_path.read_text(encoding="utf-8")).get("text", {})
         comment_color = cfg.get("comment", {}).get("color", comment_color)
         correction_color = cfg.get("correction", {}).get("color", correction_color)
