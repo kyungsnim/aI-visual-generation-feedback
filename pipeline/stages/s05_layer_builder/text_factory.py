@@ -9,10 +9,14 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from pipeline.config import THEME_DIR
+
+# $...$ 패턴 매칭 (이스케이프된 \$ 제외)
+_MATH_PATTERN = re.compile(r"(?<!\\)\$(.+?)(?<!\\)\$")
 
 
 def _load_text_config() -> dict[str, Any]:
@@ -22,6 +26,67 @@ def _load_text_config() -> dict[str, Any]:
         config = json.loads(config_path.read_text(encoding="utf-8"))
         return config.get("text", {})
     return {}
+
+
+def _build_text_content(text: str) -> dict[str, Any]:
+    """텍스트에서 $...$ 수식 패턴을 감지하여 textContent를 구성한다.
+
+    - 전체가 수식이면 kind="math", latex 필드 추가
+    - 텍스트+수식 혼합이면 kind="mixed", segments 배열 추가
+    - 수식 없으면 sourceText/plainText만 반환
+    """
+    matches = list(_MATH_PATTERN.finditer(text))
+
+    if not matches:
+        return {"sourceText": text, "plainText": text}
+
+    # $로 감싼 부분을 제거한 plain 텍스트
+    plain = _MATH_PATTERN.sub(lambda m: m.group(1), text)
+
+    # 전체가 하나의 수식인지 확인 (앞뒤 공백 제외하고 $...$만 있는 경우)
+    stripped = text.strip()
+    if stripped.startswith("$") and stripped.endswith("$"):
+        inner = stripped[1:-1]
+        # 내부에 또 다른 $ 구분이 없으면 순수 수식
+        if "$" not in inner:
+            return {
+                "sourceText": text,
+                "plainText": inner,
+                "kind": "math",
+                "latex": inner,
+            }
+
+    # 혼합 텍스트 -- segments 분리
+    segments: list[dict[str, str]] = []
+    last_end = 0
+
+    for m in matches:
+        # 수식 앞의 일반 텍스트
+        if m.start() > last_end:
+            preceding = text[last_end:m.start()]
+            if preceding:
+                segments.append({"type": "text", "text": preceding})
+
+        latex = m.group(1)
+        segments.append({
+            "type": "math",
+            "latex": latex,
+            "plainText": latex,
+        })
+        last_end = m.end()
+
+    # 마지막 수식 뒤의 일반 텍스트
+    if last_end < len(text):
+        trailing = text[last_end:]
+        if trailing:
+            segments.append({"type": "text", "text": trailing})
+
+    return {
+        "sourceText": text,
+        "plainText": plain,
+        "kind": "mixed",
+        "segments": segments,
+    }
 
 
 def _base_text_layer(
@@ -39,6 +104,8 @@ def _base_text_layer(
     behavior: str = "TypeOn",
 ) -> dict[str, Any]:
     """TextLayer 기본 구조."""
+    text_content = _build_text_content(text)
+
     return {
         "id": layer_id,
         "type": "TextLayer",
@@ -47,10 +114,7 @@ def _base_text_layer(
         "inPoint": in_point,
         "outPoint": out_point,
         "behavior": behavior,
-        "textContent": {
-            "sourceText": text,
-            "plainText": text,
-        },
+        "textContent": text_content,
         "properties": {
             "transform": {
                 "position": {"value": [x, y, 0]},

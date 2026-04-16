@@ -131,6 +131,323 @@ function normalizeNanumPenText(raw) {
   return text;
 }
 
+// ── LaTeX 파싱 + SVG 생성 ────────────────────────────────────────
+
+const LATEX_CMD_SYMBOL = {
+  pi: '\u03C0', alpha: '\u03B1', beta: '\u03B2', gamma: '\u03B3',
+  theta: '\u03B8', sigma: '\u03C3', delta: '\u03B4', lambda: '\u03BB',
+  times: '\u00D7', div: '\u00F7', pm: '\u00B1', cdot: '\u00B7',
+  leq: '\u2264', le: '\u2264', geq: '\u2265', ge: '\u2265',
+  neq: '\u2260', infty: '\u221E', therefore: '\u2234', because: '\u2235',
+  rightarrow: '\u2192', leftarrow: '\u2190', to: '\u2192',
+  triangle: '\u25B3', angle: '\u2220', perp: '\u22A5', parallel: '\u2225',
+};
+
+function containsLatex(text) {
+  return /[\^_]/.test(text) || /\\(d?frac|tfrac)/.test(text);
+}
+
+function getRawLatexText(layer, el) {
+  const tc = layer?.textContent || {};
+  let text = String(tc.sourceText ?? tc.plainText ?? el?.textContent ?? '');
+  text = text.replace(/<[^>]*>/g, '');
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, '$1');
+  text = text.replace(/\$([\s\S]*?)\$/g, '$1');
+  return text.trim();
+}
+
+function extractBrace(text, pos) {
+  if (text[pos] !== '{') return null;
+  let depth = 0;
+  for (let i = pos; i < text.length; i++) {
+    if (text[i] === '{') depth++;
+    else if (text[i] === '}') {
+      depth--;
+      if (depth === 0) return { content: text.slice(pos + 1, i), length: i - pos + 1 };
+    }
+  }
+  return null;
+}
+
+function parseLatexTokens(text) {
+  const tokens = [];
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === '\\') {
+      const cmd = text.slice(i);
+      const fracMatch = cmd.match(/^\\(d|t)?frac/);
+      if (fracMatch) {
+        const cmdLen = fracMatch[0].length;
+        const num = extractBrace(text, i + cmdLen);
+        if (num) {
+          const den = extractBrace(text, i + cmdLen + num.length);
+          if (den) {
+            tokens.push({ type: 'frac', style: fracMatch[1] || '', num: num.content, den: den.content });
+            i += cmdLen + num.length + den.length;
+            continue;
+          }
+        }
+      }
+      const symMatch = cmd.match(/^\\([a-zA-Z]+)/);
+      if (symMatch) {
+        const symbol = LATEX_CMD_SYMBOL[symMatch[1]];
+        if (symbol) tokens.push({ type: 'char', char: symbol });
+        i += symMatch[0].length;
+        continue;
+      }
+    }
+    if (text[i] === '^') {
+      if (text[i + 1] === '{') {
+        const b = extractBrace(text, i + 1);
+        if (b) { tokens.push({ type: 'sup', content: b.content }); i += 1 + b.length; continue; }
+      } else if (i + 1 < text.length && text[i + 1] !== ' ') {
+        tokens.push({ type: 'sup', content: text[i + 1] }); i += 2; continue;
+      }
+    }
+    if (text[i] === '_') {
+      if (text[i + 1] === '{') {
+        const b = extractBrace(text, i + 1);
+        if (b) { tokens.push({ type: 'sub', content: b.content }); i += 1 + b.length; continue; }
+      } else if (i + 1 < text.length && text[i + 1] !== ' ') {
+        tokens.push({ type: 'sub', content: text[i + 1] }); i += 2; continue;
+      }
+    }
+    tokens.push({ type: 'char', char: text[i] });
+    i++;
+  }
+  return tokens;
+}
+
+function layoutLatexTokens(tokens, fontSize, charWidthFn) {
+  const items = [];
+  let x = 0;
+  for (const token of tokens) {
+    switch (token.type) {
+      case 'char': {
+        const w = charWidthFn(token.char, fontSize);
+        items.push({ kind: 'char', char: token.char, x, y: 0, size: fontSize, group: 'main' });
+        x += w;
+        break;
+      }
+      case 'sup': {
+        const supSize = fontSize * 0.62;
+        for (const ch of token.content) {
+          const w = charWidthFn(ch, supSize);
+          items.push({ kind: 'char', char: ch, x, y: -fontSize * 0.38, size: supSize, group: 'sup' });
+          x += w;
+        }
+        break;
+      }
+      case 'sub': {
+        const subSize = fontSize * 0.62;
+        for (const ch of token.content) {
+          const w = charWidthFn(ch, subSize);
+          items.push({ kind: 'char', char: ch, x, y: fontSize * 0.2, size: subSize, group: 'sub' });
+          x += w;
+        }
+        break;
+      }
+      case 'frac': {
+        const fracSize = token.style === 'd' ? fontSize * 0.78 : fontSize * 0.62;
+        let numW = 0, denW = 0;
+        for (const ch of token.num) numW += charWidthFn(ch, fracSize);
+        for (const ch of token.den) denW += charWidthFn(ch, fracSize);
+        const fracW = Math.max(numW, denW) + 10;
+        const lineY = -fontSize * 0.08;
+        const gap = fontSize * 0.08;
+
+        // 분모 (아래) -- 애니메이션 순서 1
+        const denX0 = x + (fracW - denW) / 2;
+        let dx = denX0;
+        for (const ch of token.den) {
+          const w = charWidthFn(ch, fracSize);
+          items.push({ kind: 'char', char: ch, x: dx, y: lineY + gap + fracSize * 0.85, size: fracSize, group: 'frac_den' });
+          dx += w;
+        }
+        // 가로선 -- 애니메이션 순서 2
+        items.push({ kind: 'line', x1: x + 1, x2: x + fracW - 1, y: lineY, group: 'frac_line' });
+        // 분자 (위) -- 애니메이션 순서 3
+        const numX0 = x + (fracW - numW) / 2;
+        let nx = numX0;
+        for (const ch of token.num) {
+          const w = charWidthFn(ch, fracSize);
+          items.push({ kind: 'char', char: ch, x: nx, y: lineY - gap - fracSize * 0.15, size: fracSize, group: 'frac_num' });
+          nx += w;
+        }
+        x += fracW;
+        break;
+      }
+    }
+  }
+  return { items, totalWidth: x };
+}
+
+function createLatexMaskedSvg(rawText, options) {
+  const fontSize = Math.max(16, toFiniteNumber(options.fontSize, 84));
+  const color = String(options.color ?? '#ffffff');
+  const fontFamily = String(options.fontFamily ?? "'NanumPen', cursive");
+  const fontWeight = String(options.fontWeight ?? '500');
+  const strokeWidth = clamp(toFiniteNumber(options.strokeWidth, fontSize * 0.2), 1.6, 42);
+  const paddingX = Math.max(8, Math.round(fontSize * 0.15));
+  const paddingY = Math.max(12, Math.round(fontSize * 0.3));
+
+  const tokens = parseLatexTokens(rawText);
+
+  // 문자 너비 측정
+  const widthCache = new Map();
+  function charWidthFn(ch, size) {
+    const key = `${ch}_${size}`;
+    if (widthCache.has(key)) return widthCache.get(key);
+    const host = document.createElement('span');
+    host.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font-family:${fontFamily};font-size:${size}px;font-weight:${fontWeight};display:inline-block;`;
+    host.textContent = ch === ' ' ? '\u00A0' : ch;
+    document.body.appendChild(host);
+    const w = Math.max(2, host.getBoundingClientRect().width);
+    host.remove();
+    widthCache.set(key, w);
+    return w;
+  }
+
+  const { items, totalWidth } = layoutLatexTokens(tokens, fontSize, charWidthFn);
+  if (!items.length) return { svg: null, strokes: [], charMaskFills: [] };
+
+  // baseline 계산
+  const { ascent, descent } = measureTextMetrics(fontSize, fontFamily, fontWeight);
+  const baseline = paddingY + ascent;
+  const svgW = Math.max(1, totalWidth + paddingX * 2);
+  const svgH = Math.max(1, ascent + descent + paddingY * 2 + fontSize * 0.5);
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('nanumpen-handwriting-svg');
+  svg.setAttribute('width', `${svgW}`);
+  svg.setAttribute('height', `${svgH}`);
+  svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+  svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  svg.appendChild(defs);
+
+  const maskId = `nanumpen-latex-mask-${Date.now()}-${maskSeq++}`;
+  const mask = document.createElementNS('http://www.w3.org/2000/svg', 'mask');
+  mask.setAttribute('id', maskId);
+  mask.setAttribute('maskUnits', 'userSpaceOnUse');
+  mask.setAttribute('x', '0'); mask.setAttribute('y', '0');
+  mask.setAttribute('width', `${svgW}`); mask.setAttribute('height', `${svgH}`);
+
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bg.setAttribute('x', '0'); bg.setAttribute('y', '0');
+  bg.setAttribute('width', `${svgW}`); bg.setAttribute('height', `${svgH}`);
+  bg.setAttribute('fill', 'black');
+  mask.appendChild(bg);
+
+  const revealGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  revealGroup.setAttribute('fill', 'none');
+  revealGroup.setAttribute('stroke', 'white');
+  revealGroup.setAttribute('stroke-linecap', 'round');
+  revealGroup.setAttribute('stroke-linejoin', 'round');
+  mask.appendChild(revealGroup);
+  defs.appendChild(mask);
+
+  const maskedGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  maskedGroup.setAttribute('mask', `url(#${maskId})`);
+  svg.appendChild(maskedGroup);
+
+  const strokes = [];
+  const charMaskFills = [];
+  let charIdx = 0;
+
+  for (const item of items) {
+    if (item.kind === 'char') {
+      const cx = paddingX + item.x;
+      const cy = baseline + item.y;
+      const scale = item.size / 55;
+
+      // 보이는 텍스트
+      const fillText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      fillText.setAttribute('x', `${cx}`);
+      fillText.setAttribute('y', `${cy}`);
+      fillText.setAttribute('fill', color);
+      fillText.setAttribute('font-family', fontFamily);
+      fillText.setAttribute('font-size', `${item.size}`);
+      fillText.setAttribute('font-weight', fontWeight);
+      fillText.textContent = item.char;
+      maskedGroup.appendChild(fillText);
+
+      // 마스크 내 문자 채우기
+      const charFill = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      charFill.setAttribute('x', `${cx}`);
+      charFill.setAttribute('y', `${cy}`);
+      charFill.setAttribute('fill', 'white');
+      charFill.setAttribute('font-family', fontFamily);
+      charFill.setAttribute('font-size', `${item.size}`);
+      charFill.setAttribute('font-weight', fontWeight);
+      charFill.setAttribute('style', 'opacity: 0;');
+      charFill.textContent = item.char;
+      mask.appendChild(charFill);
+      charMaskFills.push({ charIndex: charIdx, node: charFill });
+
+      // 스트로크 데이터
+      if (item.char !== ' ' && MERGED_STROKE_DATA[item.char]?.strokes?.length) {
+        const sd = MERGED_STROKE_DATA[item.char];
+        const skeletonW = sd.width * scale;
+        const xCorr = (charWidthFn(item.char, item.size) - skeletonW) * 0.5;
+        const yCorr = cy - 50 * scale;
+
+        for (const s of sd.strokes) {
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', String(s.path ?? ''));
+          path.setAttribute('transform', `translate(${cx + xCorr}, ${yCorr}) scale(${scale})`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'white');
+          path.setAttribute('stroke-width', String(strokeWidth / scale));
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+          path.style.opacity = '0';
+          path.style.visibility = 'hidden';
+          revealGroup.appendChild(path);
+          strokes.push({ path, duration: Math.max(0.06, toFiniteNumber(s.duration, 0.2)), charIndex: charIdx });
+        }
+      } else if (item.char !== ' ') {
+        strokes.push({ path: null, duration: 0.14, charIndex: charIdx, isFallback: true });
+      }
+      charIdx++;
+
+    } else if (item.kind === 'line') {
+      // 분수 가로선
+      const lx1 = paddingX + item.x1;
+      const lx2 = paddingX + item.x2;
+      const ly = baseline + item.y;
+
+      // 보이는 선
+      const visLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      visLine.setAttribute('x1', `${lx1}`); visLine.setAttribute('y1', `${ly}`);
+      visLine.setAttribute('x2', `${lx2}`); visLine.setAttribute('y2', `${ly}`);
+      visLine.setAttribute('stroke', color);
+      visLine.setAttribute('stroke-width', `${Math.max(1.5, fontSize * 0.04)}`);
+      visLine.setAttribute('stroke-linecap', 'round');
+      maskedGroup.appendChild(visLine);
+
+      // 마스크 내 선
+      const maskLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      maskLine.setAttribute('x1', `${lx1}`); maskLine.setAttribute('y1', `${ly}`);
+      maskLine.setAttribute('x2', `${lx2}`); maskLine.setAttribute('y2', `${ly}`);
+      maskLine.setAttribute('stroke', 'white');
+      maskLine.setAttribute('stroke-width', `${Math.max(3, fontSize * 0.08)}`);
+      maskLine.setAttribute('stroke-linecap', 'round');
+      maskLine.style.opacity = '0';
+      maskLine.style.visibility = 'hidden';
+      revealGroup.appendChild(maskLine);
+
+      const lineLen = lx2 - lx1;
+      strokes.push({ path: maskLine, duration: 0.15, charIndex: charIdx, isLine: true });
+      charMaskFills.push({ charIndex: charIdx, node: maskLine });
+      charIdx++;
+    }
+  }
+
+  return { svg, strokes, charMaskFills };
+}
+
 function hasStrokeDataForText(text) {
   for (const char of text) {
     if (char === ' ') continue;
@@ -332,8 +649,11 @@ function createMaskedSvg(text, options = {}) {
 }
 
 function buildAnimationState(el, layer, options = {}, onFontReady) {
-  const sourceText = getLayerSourceText(layer, el);
-  if (!sourceText || !hasStrokeDataForText(sourceText)) return null;
+  const tc = layer?.textContent || {};
+  const isLatex = (tc.kind === 'math' || tc.kind === 'mixed') && containsLatex(tc.sourceText ?? '');
+  const sourceText = isLatex ? getRawLatexText(layer, el) : getLayerSourceText(layer, el);
+  if (!sourceText) return null;
+  if (!isLatex && !hasStrokeDataForText(sourceText)) return null;
 
   const doc = layer.properties?.textDocument || {};
   const computed = window.getComputedStyle(el);
@@ -357,6 +677,7 @@ function buildAnimationState(el, layer, options = {}, onFontReady) {
 
   const signature = JSON.stringify({
     sourceText,
+    isLatex,
     fontSize,
     color,
     fontFamily,
@@ -371,15 +692,11 @@ function buildAnimationState(el, layer, options = {}, onFontReady) {
   if (existing?.signature === signature) return existing;
   if (existing) resetNanumPenAnimation(el);
 
-  const { svg, strokes, charMaskFills } = createMaskedSvg(sourceText, {
-    fontSize,
-    color,
-    fontFamily,
-    fontWeight,
-    strokeWidth,
-    letterSpacing: letterSpacingPx,
-  });
-  if (!strokes.length) return null;
+  const svgOpts = { fontSize, color, fontFamily, fontWeight, strokeWidth, letterSpacing: letterSpacingPx };
+  const { svg, strokes, charMaskFills } = isLatex
+    ? createLatexMaskedSvg(sourceText, svgOpts)
+    : createMaskedSvg(sourceText, svgOpts);
+  if (!svg || !strokes.length) return null;
 
   const originalHtml = el.innerHTML;
   const originalInlineColor = el.style.color;
