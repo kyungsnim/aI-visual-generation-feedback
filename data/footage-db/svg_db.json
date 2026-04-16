@@ -539,5 +539,77 @@
       800.0,
       600.0
     ]
+  },
+  {
+    "footage_id": "SVG_032",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표 평면. x축과 y축이 교차하며, 원점(O)이 표시되어 있다. 위로 볼록한 포물선 형태의 이차함수 그래프가 그려져 있다. 그래프의 꼭짓점은 y축 상에 있으며, y좌표가 3으로 표시되어 있다.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-15-14/footage/svg/SVG_032.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_033",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "분홍색 원뿔. 꼭짓점 A, 밑면의 중심 H, 밑면 둘레의 점 B. 선분 AB의 길이는 6 cm로 표시되어 있다. 삼각형 ABH는 직각삼각형이며, 각 BHA는 직각으로 표시되어 있다. 각 ABH는 60˚이다. 원뿔의 밑면 둘레는 점선과 실선으로 입체감 있게 그려져 있다.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-19-16/footage/svg/SVG_033.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_034",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "분홍색 원뿔. 꼭짓점 A, 밑면의 중심 H, 밑면 둘레 위의 한 점 B. 선분 AB는 모선으로 길이가 '6 cm'라고 표시되어 있음. 선분 AH는 원뿔의 높이, 선분 BH는 밑면의 반지름. 각 ABH는 '60˚'로 표시됨. 삼각형 ABH는 직각삼각형 (각 AHB가 직각기호로 표시됨).",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-26-15/footage/svg/SVG_034.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_035",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "직각삼각형 ABH. A는 위쪽 꼭짓점, H는 직각인 오른쪽 아래, B는 60도인 왼쪽 아래. 빗변 AB=6. 각도 60도와 90도 표시.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-26-15/footage/svg/SVG_035.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_036",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원뿔 모양의 입체 도형이 그려져 있습니다. 원뿔의 꼭짓점은 A, 밑면 원의 중심은 H, 밑면 원둘레 위의 한 점은 B입니다. 선분 AB는 모선으로 길이가 6 cm로 표시되어 있습니다. 각 ABH는 60°로 표시되어 있습니다. 선분 AH는 원뿔의 높이로 점선으로 그려져 있으며 점 H에서 직각 표시가 있습니다. 선분 BH는 밑면 원의 반지름으로 실선으로 그려져 있습니다.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-30-48/footage/svg/SVG_036.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_037",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원뿔 단면 직각삼각형 ABH. 빗변 AB=6, 각 B=60도, 밑변 BH, 높이 AH 표시.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-30-48/footage/svg/SVG_037.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
   }
 ]
