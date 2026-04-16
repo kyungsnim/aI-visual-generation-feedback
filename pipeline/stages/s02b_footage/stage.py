@@ -5,7 +5,11 @@ S2(Feedback)와 S3(Builder) 사이에서 실행된다.
   1. question_diagram 참조 (source_id) -- S1에서 감지된 문항 그림을 재현 + annotation
   2. LLM 독자 판단 (description) -- S2 LLM이 직접 요청한 시각 자료
 
-생성 실패 시 visual_aid를 제거하여 텍스트만 표시되도록 fallback한다.
+처리 흐름:
+  1. DB에서 유사 에셋 검색 (유사도 >= threshold 이면 재사용)
+  2. 없으면 새로 생성
+  3. 생성 성공 시 S3 업로드 + DB upsert
+  4. 생성 실패 시 visual_aid 제거 (텍스트 fallback)
 """
 
 from __future__ import annotations
@@ -15,7 +19,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from pipeline.config import THEME_DIR
+from pipeline.config import THEME_DIR, FOOTAGE_DB_DIR
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +32,26 @@ def _load_theme_config() -> dict[str, Any]:
     if config_path.exists():
         return json.loads(config_path.read_text(encoding="utf-8"))
     return {}
+
+
+def _load_footage_theme() -> dict[str, Any]:
+    """02b-footage.json에서 footage 생성 테마(SVG 토큰 등)를 로드한다."""
+    path = THEME_DIR / "feedback" / "02b-footage.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
+def _load_footage_dbs() -> dict[str, list[dict]]:
+    """footage DB JSON 파일들을 로드한다."""
+    dbs: dict[str, list[dict]] = {}
+    for name in ("image_db", "svg_db"):
+        path = FOOTAGE_DB_DIR / f"{name}.json"
+        if path.exists():
+            dbs[name] = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            dbs[name] = []
+    return dbs
 
 
 def _build_diagram_index(vision: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -96,11 +120,7 @@ def _find_unreferenced_diagrams(
     feedback: dict[str, Any],
     diagram_index: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """S2 LLM이 참조하지 않은 question_diagram을 찾는다.
-
-    문항에 그림이 있는데 아무 step에서도 source_id로 참조하지 않았으면,
-    자동으로 깨끗한 재현본을 생성하기 위해 반환한다.
-    """
+    """S2 LLM이 참조하지 않은 question_diagram을 찾는다."""
     referenced_ids: set[str] = set()
 
     for sol in feedback.get("solution_steps", []):
@@ -130,13 +150,11 @@ def run(
 ) -> dict[str, Any]:
     """visual_aid가 있는 항목에 대해 footage를 생성하고 feedback을 보강한다.
 
-    Args:
-        vision: S1 출력 (question_diagrams 포함)
-        feedback: S2 출력 (feedback_areas, solution_steps 포함)
-        run_dir: 실행 결과 저장 디렉토리
-
-    Returns:
-        보강된 feedback dict (visual_aid.generated 추가)
+    처리 흐름:
+      1. DB에서 유사 에셋 검색 (매칭 시 재사용)
+      2. 없으면 새로 생성
+      3. S3 업로드 + DB upsert
+      4. 실패 시 visual_aid 제거 (텍스트 fallback)
     """
     diagram_index = _build_diagram_index(vision)
     tasks = _collect_visual_tasks(feedback, diagram_index)
@@ -145,7 +163,6 @@ def run(
     unreferenced = _find_unreferenced_diagrams(feedback, diagram_index)
     for qd in unreferenced:
         qd_id = qd["id"]
-        # solution_steps 맨 앞에 자동 step 삽입
         auto_step = {
             "id": f"auto-{qd_id}",
             "voice_text": "",
@@ -170,10 +187,18 @@ def run(
 
     log.info("visual_aid %d건 발견 -- footage 생성 시작", len(tasks))
     theme_config = _load_theme_config()
+    footage_theme = _load_footage_theme()
+    svg_theme = footage_theme.get("svg", {})
+    search_threshold = theme_config.get("footageGeneration", {}).get("searchThreshold", 0.75)
 
-    # 지연 임포트: 생성기 모듈이 google.genai 등 무거운 의존성을 가짐
+    # 지연 임포트
     from .generators import svg as svg_gen
     from .generators import image_object as img_obj_gen
+    from .db_search import search_footage
+    from .db_upsert import upsert_entry, next_footage_id
+    from .upload import upload_to_s3
+
+    dbs = _load_footage_dbs()
 
     generated_count = 0
     for task in tasks:
@@ -182,8 +207,36 @@ def run(
         description = task["description"]
         ref_id = task["ref_id"]
 
+        # footage_type 결정 (visual_aid type -> DB footage_type)
+        footage_type = "svg" if va_type == "svg" else "image"
+        kind = "object" if va_type == "image_object" else None
+
         log.info("  [%s] %s: %s", ref_id, va_type, description[:60])
 
+        # 1. DB 검색
+        match = search_footage(
+            description=description,
+            footage_type=footage_type,
+            kind=kind,
+            dbs=dbs,
+            threshold=search_threshold,
+        )
+
+        if match:
+            # DB 매칭 성공 -- 기존 에셋 재사용
+            va["generated"] = {
+                "local_path": match.get("link", ""),
+                "format": match.get("format", "svg"),
+                "size": match.get("size", [600, 400]),
+                "footage_type": footage_type,
+                "footage_id": match.get("footage_id", ""),
+                "from_db": True,
+            }
+            generated_count += 1
+            log.info("  -> DB 재사용: %s", match.get("footage_id"))
+            continue
+
+        # 2. 새로 생성
         result = None
         try:
             if va_type == "svg":
@@ -192,6 +245,7 @@ def run(
                     theme_config=theme_config,
                     run_dir=run_dir,
                     item_id=ref_id,
+                    svg_theme=svg_theme if svg_theme else None,
                 )
             elif va_type == "image_object":
                 result = img_obj_gen.generate(
@@ -202,31 +256,60 @@ def run(
         except Exception:
             log.exception("footage 생성 중 예외: %s", ref_id)
 
-        if result:
-            # 생성 결과로 파일 이름 변경 (ref_id 기반)
-            final_name = f"{ref_id.replace('-', '_')}.{result.format}"
-            final_path = result.local_path.parent / final_name
-            result.local_path.rename(final_path)
-            result.local_path = final_path
-
-            va["generated"] = {
-                "local_path": str(final_path),
-                "format": result.format,
-                "size": result.size,
-                "footage_type": result.footage_type,
-            }
-            generated_count += 1
-            log.info("  -> 성공: %s (%s)", final_path.name,
-                     f"{result.size[0]:.0f}x{result.size[1]:.0f}" if result.size else "?")
-        else:
-            # 생성 실패: visual_aid 제거 (텍스트만 표시 fallback)
-            log.warning("  -> 실패, visual_aid 제거 (텍스트 fallback): %s", ref_id)
+        if not result:
+            log.warning("  -> 생성 실패, visual_aid 제거 (텍스트 fallback): %s", ref_id)
             if "visual_aid" in task["source"]:
                 del task["source"]["visual_aid"]
-            # 자동 생성 step이었으면 solution_steps에서도 제거
             if ref_id.startswith("auto-"):
                 sol_steps = feedback.get("solution_steps", [])
                 feedback["solution_steps"] = [s for s in sol_steps if s["id"] != ref_id]
+            continue
+
+        # 3. S3 업로드 + DB upsert
+        footage_id = next_footage_id(footage_type, kind)
+
+        # 파일 이름 변경
+        final_name = f"{footage_id}{result.local_path.suffix}"
+        final_path = result.local_path.parent / final_name
+        result.local_path.rename(final_path)
+
+        link = ""
+        try:
+            link = upload_to_s3(
+                local_path=final_path,
+                footage_type=footage_type,
+                footage_id=footage_id,
+            )
+        except Exception:
+            log.warning("S3 업로드 실패 -- 로컬 경로 사용: %s", ref_id)
+            link = str(final_path)
+
+        # DB upsert
+        db_entry = {
+            "footage_id": footage_id,
+            "footage_type": footage_type,
+            "kind": kind,
+            "description": description,
+            "format": result.format,
+            "link": link,
+            "size": result.size,
+        }
+        try:
+            upsert_entry(footage_type=footage_type, entry=db_entry)
+        except Exception:
+            log.warning("DB upsert 실패: %s", ref_id)
+
+        va["generated"] = {
+            "local_path": link,
+            "format": result.format,
+            "size": result.size,
+            "footage_type": footage_type,
+            "footage_id": footage_id,
+            "from_db": False,
+        }
+        generated_count += 1
+        log.info("  -> 생성 성공: %s (%s)", footage_id,
+                 f"{result.size[0]:.0f}x{result.size[1]:.0f}" if result.size else "?")
 
     # 결과 저장
     out_path = run_dir / "02b-footage.json"

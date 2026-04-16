@@ -1,0 +1,19 @@
+{
+  "svg": {
+    "tokens": {
+      "background": "transparent",
+      "base": "#42A5F5",
+      "muted": "#90CAF9",
+      "primary": "#42A5F5",
+      "danger": "#EF5350",
+      "accent": "#1E88E5",
+      "highlight_1": "#64B5F6",
+      "highlight_2": "#1976D2",
+      "highlight_3": "#0D47A1"
+    },
+    "font": "sans-serif",
+    "fontMain": "KaTeX_Main, sans-serif",
+    "fontMath": "KaTeX_Math, sans-serif",
+    "mathFontScale": 3
+  }
+}

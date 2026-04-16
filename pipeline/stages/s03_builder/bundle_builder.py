@@ -9,7 +9,7 @@ import json
 import logging
 from typing import Any
 
-from pipeline.config import VIEWPORT_WIDTH, VIEWPORT_HEIGHT, PLAYBACK_FPS
+from pipeline.config import VIEWPORT_WIDTH, VIEWPORT_HEIGHT, PLAYBACK_FPS, DATA_DIR
 
 log = logging.getLogger(__name__)
 
@@ -35,12 +35,18 @@ def build_bundle(
         aeProjectBundle 형식 dict
     """
     # 학생 이미지 footage item
+    image_link = ingest.get("image_path", "")
+    # 로컬 경로를 /assets/ URL로 변환
+    data_prefix = str(DATA_DIR)
+    if image_link.startswith(data_prefix):
+        image_link = f"/assets{image_link[len(data_prefix):]}"
+
     items = [
         {
             "id": "itm.student-image",
             "type": "FootageItem",
             "name": "student-solution",
-            "link": ingest.get("image_path", ""),
+            "link": image_link,
             "size": [ingest.get("original_width", 0), ingest.get("original_height", 0)],
         },
     ]

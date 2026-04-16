@@ -16,6 +16,12 @@ import('./effects/nanumpen-effect/nanumpen-effect.js')
   .then((mod) => { syncNanumPenAnimation = mod.syncNanumPenAnimation; })
   .catch((err) => { console.warn('[NanumPen] effect load failed, using fallback:', err.message); });
 
+// SVG 크레용 효과
+let applyCrayonEffect = null;
+import('./effects/svg/crayon-effect.js')
+  .then((mod) => { applyCrayonEffect = mod.applyCrayonEffect; })
+  .catch((err) => { console.warn('[Crayon] effect load failed:', err.message); });
+
 const _isNanumPen = (layer) => {
   const family = layer?.properties?.textDocument?.fontFamily || '';
   return /nanumpen/i.test(family);
@@ -323,21 +329,58 @@ export class FeedbackRuntime {
   }
 
   _createAVLayer(el, layer, pos, scale) {
-    const source = layer.source;
+    const source = layer.source || layer.sourceItemId;
     const item = this.bundle?.project?.items?.find(i => i.id === source);
     if (!item) return null;
 
     const [imgW, imgH] = item.size || [1920, 1080];
-    const img = document.createElement('img');
-    img.src = item.link || '';
-    img.style.width = `${imgW}px`;
-    img.style.height = `${imgH}px`;
+    const link = item.link || '';
+    const isSvg = link.toLowerCase().endsWith('.svg');
 
     el.style.left = `${pos[0]}px`;
     el.style.top = `${pos[1]}px`;
     el.style.transform = `translate(-50%, -50%) scale(${scale[0] / 100}, ${scale[1] / 100})`;
     el.style.opacity = '1';
-    el.appendChild(img);
+
+    if (isSvg) {
+      // SVG: inline으로 로드하여 크레용 효과 적용
+      el.style.width = `${imgW}px`;
+      el.style.height = `${imgH}px`;
+      fetch(link)
+        .then(res => {
+          if (!res.ok) throw new Error(res.status);
+          return res.text();
+        })
+        .then(svgText => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(svgText, 'image/svg+xml');
+          const svg = doc.querySelector('svg');
+          if (svg) {
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            svg.removeAttribute('width');
+            svg.removeAttribute('height');
+            el.appendChild(svg);
+            if (applyCrayonEffect) applyCrayonEffect(svg);
+          }
+        })
+        .catch(() => {
+          // fallback: img 태그
+          const img = document.createElement('img');
+          img.src = link;
+          img.style.width = `${imgW}px`;
+          img.style.height = `${imgH}px`;
+          el.appendChild(img);
+        });
+    } else {
+      // 이미지/기타: 기존 img 렌더링
+      const img = document.createElement('img');
+      img.src = link;
+      img.style.width = `${imgW}px`;
+      img.style.height = `${imgH}px`;
+      el.appendChild(img);
+    }
+
     return el;
   }
 

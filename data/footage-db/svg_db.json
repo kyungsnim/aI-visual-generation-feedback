@@ -479,5 +479,53 @@
       600.0
     ],
     "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_027",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원뿔 기하 도형. 점 A는 꼭짓점, 점 B는 밑면 원 위의 점, 점 H는 밑면 원의 중심이다. 선분 AB는 모선이고 길이는 6 cm로 표시되어 있다. 각 ABH는 60˚로 표시되어 있다. 선분 AH는 원뿔의 높이이고 밑면에 수직임을 나타내는 직각 기호가 H에 표시되어 있다.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/19-41-23/footage/svg/SVG_027.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_028",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원뿔의 겨냥도. 꼭짓점 A에서 밑면에 내린 수선의 발을 H, 밑면의 둘레 위 한 점을 B라고 할 때, 선분 AB의 길이가 6cm이고, 각 ABH가 60도임을 표시.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/19-46-28/footage/svg/SVG_028.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_029",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원뿔 모양의 입체도형. 꼭짓점이 A, 밑면 원의 중심이 H. 밑면 원의 둘레 위에 점 B가 있음. 모선 AB의 길이가 '6 cm'로 표시됨. 선분 AH와 선분 BH가 수직임을 나타내는 직각 기호가 점 H에 표시됨. 각 ABH의 크기가 60˚로 표시됨. 원뿔의 모선은 점선 화살표로 길이 6cm임이 표시됨.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/19-56-23/footage/svg/SVG_029.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
+  },
+  {
+    "footage_id": "SVG_030",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원뿔의 그림. 원뿔의 꼭짓점은 A, 밑면의 둘레 위의 점 B. A에서 밑면에 수선의 발 H를 내림. 선분 AB의 길이가 6 cm, 각 ABH가 60도. A, B, H에 라벨이 있음. H 부분에 직각 표시가 있음.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/20-15-43/footage/svg/SVG_030.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
   }
 ]

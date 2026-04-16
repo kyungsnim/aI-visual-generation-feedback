@@ -17,7 +17,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from pipeline.config import VIEWPORT_WIDTH, VIEWPORT_HEIGHT, PLAYBACK_FPS, THEME_DIR
+from pipeline.config import VIEWPORT_WIDTH, VIEWPORT_HEIGHT, PLAYBACK_FPS, THEME_DIR, DATA_DIR
 
 from .tts_client import synthesize_batch
 from .coord_transform import StageTransform
@@ -68,6 +68,22 @@ def _get_color(feedback_type: str, assessment: str = "") -> str:
     return _COLORS.get(feedback_type, _COLORS.get("praise", "#519755"))
 
 
+def _resolve_footage_link(raw_path: str) -> str:
+    """footage 링크를 뷰어에서 접근 가능한 URL로 변환한다.
+
+    S3 URL(https://)은 그대로 반환.
+    로컬 경로는 /assets/ 프리픽스로 변환 (Vite 미들웨어가 서빙).
+    """
+    if raw_path.startswith("http://") or raw_path.startswith("https://"):
+        return raw_path
+    # 로컬 경로: data/ 하위 상대경로로 변환 -> /assets/{relative}
+    data_prefix = str(DATA_DIR)
+    if raw_path.startswith(data_prefix):
+        rel = raw_path[len(data_prefix):]
+        return f"/assets{rel}"
+    return raw_path
+
+
 def _build_visual_aid_item(step_id: str, va: dict[str, Any]) -> dict[str, Any]:
     """visual_aid.generated 정보로 FootageItem을 생성한다."""
     gen = va["generated"]
@@ -76,7 +92,7 @@ def _build_visual_aid_item(step_id: str, va: dict[str, Any]) -> dict[str, Any]:
         "id": item_id,
         "type": "FootageItem",
         "name": f"{step_id}-{gen['footage_type']}",
-        "link": gen["local_path"],
+        "link": _resolve_footage_link(gen["local_path"]),
         "size": gen.get("size", [600, 400]),
     }
 
@@ -109,6 +125,7 @@ def _build_visual_aid_layer(
         "type": "AVLayer",
         "matchName": "ADBE AV Layer",
         "source": item_id,
+        "sourceItemId": item_id,
         "index": index,
         "inPoint": in_point,
         "outPoint": 9999.0,
@@ -375,6 +392,10 @@ def _build_solution_comp(
 
     line_height = 50 * 1.4 + _TEXT_GAP
     current_y = base_y
+    _COL_BOTTOM = VIEWPORT_HEIGHT - 40  # 하단 여백
+    _COL_SHIFT_X = 500                  # 다음 열로 넘어갈 때 X 이동량
+
+    _VISUAL_TEXT_GAP = 20  # 푸티지와 텍스트 사이 가로 간격
 
     for i, sol in enumerate(solution_steps):
         sol_id = sol["id"]
@@ -386,26 +407,38 @@ def _build_solution_comp(
 
         step_start = current_time
 
+        # 이 step이 차지할 높이를 미리 계산
+        step_height = 0
+        va_display_w = 0
+        va_display_h = 0
+        if has_visual:
+            gen = va["generated"]
+            orig_w, orig_h = gen.get("size", [600, 400])
+            va_scale = min(_VISUAL_AID_MAX_WIDTH / orig_w, _VISUAL_AID_MAX_HEIGHT / orig_h, 1.0)
+            va_display_w = orig_w * va_scale
+            va_display_h = orig_h * va_scale
+
         if display_text:
-            # 문장 단위로 분리하여 각각 TextLayer
             sentences = [s.strip() for s in display_text.replace("\\n", "\n").split("\n") if s.strip()]
             if not sentences:
                 sentences = [display_text]
+            text_block_height = line_height * len(sentences)
+        else:
+            sentences = []
+            text_block_height = 0
 
-            for si, sentence in enumerate(sentences):
-                layers.append(continuation_layer(
-                    f"lyr.txt.{sol_id}-L{si+1}" if len(sentences) > 1 else f"lyr.txt.{sol_id}",
-                    sentence,
-                    base_x, current_y,
-                    color=_COLORS.get("continuation"),
-                    in_point=step_start + si * 0.15,
-                    out_point=9999.0,
-                    index=idx,
-                ))
-                idx -= 1
-                current_y += line_height
+        if has_visual:
+            # 좌우 배치: 높이는 둘 중 큰 쪽
+            step_height = max(va_display_h, text_block_height) + _TEXT_GAP
+        else:
+            step_height = text_block_height
 
-        # 시각 자료 AVLayer (텍스트 아래에 배치)
+        # 뷰포트 하단을 넘으면 오른쪽 열로 이동
+        if current_y + step_height > _COL_BOTTOM and current_y > base_y:
+            base_x += _COL_SHIFT_X
+            current_y = base_y
+
+        # 시각 자료가 있으면: 왼쪽=푸티지, 오른쪽=텍스트
         visual_item_id = None
         if has_visual:
             # FootageItem 수집
@@ -413,15 +446,36 @@ def _build_solution_comp(
             footage_items.append(fi)
             visual_item_id = fi["id"]
 
-            # AVLayer 추가
+            # 푸티지 AVLayer (왼쪽)
             visual_in = step_start + 0.3 if display_text else step_start
             av_layer, av_height = _build_visual_aid_layer(
-                sol_id, va, base_x, current_y + _VISUAL_AID_GAP,
+                sol_id, va, base_x, current_y,
                 in_point=visual_in, index=idx,
             )
             layers.append(av_layer)
             idx -= 1
-            current_y += _VISUAL_AID_GAP + av_height + _TEXT_GAP
+
+            # 텍스트는 푸티지 오른쪽에 배치
+            text_x = base_x + va_display_w + _VISUAL_TEXT_GAP
+        else:
+            text_x = base_x
+
+        if sentences:
+            text_y = current_y
+            for si, sentence in enumerate(sentences):
+                layers.append(continuation_layer(
+                    f"lyr.txt.{sol_id}-L{si+1}" if len(sentences) > 1 else f"lyr.txt.{sol_id}",
+                    sentence,
+                    text_x, text_y,
+                    color=_COLORS.get("continuation"),
+                    in_point=step_start + si * 0.15,
+                    out_point=9999.0,
+                    index=idx,
+                ))
+                idx -= 1
+                text_y += line_height
+
+        current_y += step_height
 
         # 마커
         marker_params: dict[str, Any] = {
