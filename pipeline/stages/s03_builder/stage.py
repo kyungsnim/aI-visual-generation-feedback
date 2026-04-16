@@ -302,17 +302,15 @@ def _build_solution_comp(
     current_time = 0.0
     idx = 8
 
-    # 해설 텍스트: 가장 넓은 빈 공간의 60% 너비 영역에 배치
+    # 해설 텍스트: 가장 넓은 빈 공간의 왼쪽 상단에서 시작
     spaces = vision.get("empty_spaces", [])
     sorted_spaces = sorted(spaces, key=lambda s: s["bbox"][2] * s["bbox"][3], reverse=True)
 
     if sorted_spaces:
         sp = sorted_spaces[0]
         sp_x, sp_y, sp_w, sp_h = sp["bbox"]
-        # 빈 공간 너비의 60% 중앙에 배치
-        usable_w = sp_w * 0.5
-        base_x = round(sp_x + (sp_w - usable_w) / 2)
-        base_y = round(sp_y + 20)
+        base_x = round(sp_x + 15)
+        base_y = round(sp_y + 15)
     else:
         base_x = round(transform.image_stage_x + transform.image_stage_w + 40)
         base_y = round(transform.image_stage_y)
