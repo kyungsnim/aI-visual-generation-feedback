@@ -125,6 +125,32 @@ function normalizeNanumPenText(raw) {
   text = text.replace(/\\frac\s*\{([^}]*)\}\s*\{([^}]*)\}/g, '$1/$2');
   text = text.replace(/\\dfrac\s*\{([^}]*)\}\s*\{([^}]*)\}/g, '$1/$2');
   text = text.replace(/\\tfrac\s*\{([^}]*)\}\s*\{([^}]*)\}/g, '$1/$2');
+  text = text.replace(/\\sqrt\s*\{([^}]*)\}/g, '\u221A$1');
+  // 함수명은 텍스트로 변환
+  text = text.replace(/\\(cos|sin|tan|cot|sec|csc|log|ln|exp|lim|max|min)\b/g, '$1');
+  // 패스스루 명령은 인자 내용만 유지
+  text = text.replace(/\\(?:overline|underline|bar|hat|vec|tilde|text|textrm|textit|textbf|mathrm|mathbf|mathit)\s*\{([^}]*)\}/g, '$1');
+  // 단일 기호 변환 (nanumpen_test 전체 매핑)
+  const symbolMap = {
+    '\\pi': '\u03C0', '\\alpha': '\u03B1', '\\beta': '\u03B2', '\\gamma': '\u03B3',
+    '\\theta': '\u03B8', '\\sigma': '\u03C3', '\\delta': '\u03B4', '\\lambda': '\u03BB',
+    '\\times': '\u00D7', '\\div': '\u00F7', '\\pm': '\u00B1', '\\mp': '\u2213',
+    '\\cdot': '\u00B7', '\\ast': '*',
+    '\\leq': '\u2264', '\\le': '\u2264', '\\geq': '\u2265', '\\ge': '\u2265',
+    '\\neq': '\u2260', '\\ne': '\u2260', '\\approx': '\u2248', '\\equiv': '\u2261',
+    '\\sim': '\u223C', '\\simeq': '\u2243', '\\cong': '\u2245',
+    '\\infty': '\u221E', '\\therefore': '\u2234', '\\because': '\u2235',
+    '\\propto': '\u221D', '\\parallel': '\u2225', '\\perp': '\u22A5', '\\angle': '\u2220',
+    '\\triangle': '\u25B3', '\\square': '\u25A1',
+    '\\circ': '\u00B0', '\\deg': '\u00B0',
+    '\\int': '\u222B', '\\iint': '\u222C', '\\oint': '\u222E',
+    '\\rightarrow': '\u2192', '\\leftarrow': '\u2190', '\\uparrow': '\u2191', '\\downarrow': '\u2193',
+    '\\to': '\u2192',
+  };
+  for (const [cmd, sym] of Object.entries(symbolMap)) {
+    text = text.split(cmd).join(sym);
+  }
+  // 나머지 미지원 명령 제거
   text = text.replace(/\\[a-zA-Z]+/g, '');
   text = text.replace(/[{}]/g, '');
   text = text.replace(/\s+/g, ' ').trim();
@@ -134,17 +160,69 @@ function normalizeNanumPenText(raw) {
 // ── LaTeX 파싱 + SVG 생성 ────────────────────────────────────────
 
 const LATEX_CMD_SYMBOL = {
+  // 그리스 문자
   pi: '\u03C0', alpha: '\u03B1', beta: '\u03B2', gamma: '\u03B3',
   theta: '\u03B8', sigma: '\u03C3', delta: '\u03B4', lambda: '\u03BB',
-  times: '\u00D7', div: '\u00F7', pm: '\u00B1', cdot: '\u00B7',
+  // 연산자
+  times: '\u00D7', div: '\u00F7', pm: '\u00B1', mp: '\u2213',
+  cdot: '\u00B7', ast: '*',
+  // 관계 기호
   leq: '\u2264', le: '\u2264', geq: '\u2265', ge: '\u2265',
-  neq: '\u2260', infty: '\u221E', therefore: '\u2234', because: '\u2235',
-  rightarrow: '\u2192', leftarrow: '\u2190', to: '\u2192',
-  triangle: '\u25B3', angle: '\u2220', perp: '\u22A5', parallel: '\u2225',
+  neq: '\u2260', ne: '\u2260', approx: '\u2248', equiv: '\u2261',
+  sim: '\u223C', simeq: '\u2243', cong: '\u2245',
+  // 기타 기호
+  infty: '\u221E', therefore: '\u2234', because: '\u2235',
+  propto: '\u221D', parallel: '\u2225', perp: '\u22A5', angle: '\u2220',
+  triangle: '\u25B3', square: '\u25A1',
+  circ: '\u00B0', deg: '\u00B0',
+  // 적분/미분
+  int: '\u222B', iint: '\u222C', oint: '\u222E',
+  // 화살표
+  rightarrow: '\u2192', leftarrow: '\u2190', uparrow: '\u2191', downarrow: '\u2193',
+  to: '\u2192',
 };
 
+// 여러 글자로 렌더링되는 LaTeX 함수명 (\cos -> "cos")
+const LATEX_CMD_TEXT = {
+  cos: 'cos', sin: 'sin', tan: 'tan',
+  cot: 'cot', sec: 'sec', csc: 'csc',
+  log: 'log', ln: 'ln', exp: 'exp',
+  lim: 'lim', max: 'max', min: 'min',
+  sup: 'sup', inf: 'inf',
+};
+
+// 중괄호 인자를 받아 내용만 출력하는 LaTeX 명령 (\overline{BH} -> "BH")
+const LATEX_CMD_PASSTHROUGH = new Set([
+  'overline', 'underline', 'bar', 'hat', 'vec', 'tilde',
+  'text', 'textrm', 'textit', 'textbf', 'mathrm', 'mathbf', 'mathit',
+]);
+
+// 특히 굵게 표시해야 하는 기호 (3x 볼드)
+const HEAVY_SYMBOLS = new Set([
+  '\u00B0',  // ° (도)
+  '\u221A',  // √ (루트)
+]);
+
+// 시스템 폰트 유니코드 기호 -- NanumPen 대비 가늘어 보이므로 stroke로 볼드 보정
+const BOLD_SYMBOLS = new Set([
+  '\u03C0',  // π (파이)
+  '\u03B1', '\u03B2', '\u03B3', '\u03B4', '\u03B8', '\u03C3', '\u03BB',  // 그리스 문자
+  '\u00D7',  // x (곱셈)
+  '\u00F7',  // / (나눗셈)
+  '\u00B1',  // +- (플러스마이너스)
+  '\u2213',  // -+ (마이너스플러스)
+  '\u221E',  // 무한대
+  '\u2264', '\u2265', '\u2260',  // <=, >=, !=
+  '\u2248', '\u2261', '\u223C', '\u2243', '\u2245',  // 근사, 합동, 유사
+  '\u2234', '\u2235',  // therefore, because
+  '\u221D',  // 비례
+  '\u2192', '\u2190', '\u2191', '\u2193',  // 화살표 4방향
+  '\u25B3', '\u25A1', '\u2220', '\u22A5', '\u2225',  // 삼각형, 사각형, 각도, 수직, 평행
+  '\u222B', '\u222C', '\u222E',  // 적분
+]);
+
 function containsLatex(text) {
-  return /[\^_]/.test(text) || /\\(d?frac|tfrac)/.test(text);
+  return /[\^_]/.test(text) || /\\[a-zA-Z]+/.test(text);
 }
 
 function getRawLatexText(layer, el) {
@@ -175,6 +253,21 @@ function parseLatexTokens(text) {
   while (i < text.length) {
     if (text[i] === '\\') {
       const cmd = text.slice(i);
+      // \sqrt{...} -> 루트 기호 + 내용
+      const sqrtMatch = cmd.match(/^\\sqrt/);
+      if (sqrtMatch) {
+        i += sqrtMatch[0].length;
+        const b = extractBrace(text, i);
+        if (b) {
+          tokens.push({ type: 'char', char: '\u221A' });
+          for (const ch of b.content) tokens.push({ type: 'char', char: ch });
+          i += b.length;
+        } else {
+          tokens.push({ type: 'char', char: '\u221A' });
+        }
+        continue;
+      }
+      // \frac, \dfrac, \tfrac
       const fracMatch = cmd.match(/^\\(d|t)?frac/);
       if (fracMatch) {
         const cmdLen = fracMatch[0].length;
@@ -190,8 +283,32 @@ function parseLatexTokens(text) {
       }
       const symMatch = cmd.match(/^\\([a-zA-Z]+)/);
       if (symMatch) {
-        const symbol = LATEX_CMD_SYMBOL[symMatch[1]];
-        if (symbol) tokens.push({ type: 'char', char: symbol });
+        const name = symMatch[1];
+        // 단일 기호 (\pi, \circ 등)
+        const symbol = LATEX_CMD_SYMBOL[name];
+        if (symbol) {
+          tokens.push({ type: 'char', char: symbol });
+          i += symMatch[0].length;
+          continue;
+        }
+        // 함수명 (\cos, \sin 등) -> 여러 글자 토큰
+        const textVal = LATEX_CMD_TEXT[name];
+        if (textVal) {
+          for (const ch of textVal) tokens.push({ type: 'char', char: ch });
+          i += symMatch[0].length;
+          continue;
+        }
+        // 패스스루 (\overline{...}, \text{...} 등) -> 중괄호 내용만 출력
+        if (LATEX_CMD_PASSTHROUGH.has(name)) {
+          i += symMatch[0].length;
+          const b = extractBrace(text, i);
+          if (b) {
+            for (const ch of b.content) tokens.push({ type: 'char', char: ch });
+            i += b.length;
+          }
+          continue;
+        }
+        // 알 수 없는 명령 -> 스킵
         i += symMatch[0].length;
         continue;
       }
@@ -199,7 +316,7 @@ function parseLatexTokens(text) {
     if (text[i] === '^') {
       if (text[i + 1] === '{') {
         const b = extractBrace(text, i + 1);
-        if (b) { tokens.push({ type: 'sup', content: b.content }); i += 1 + b.length; continue; }
+        if (b) { tokens.push({ type: 'sup', content: b.content, subTokens: parseLatexTokens(b.content) }); i += 1 + b.length; continue; }
       } else if (i + 1 < text.length && text[i + 1] !== ' ') {
         tokens.push({ type: 'sup', content: text[i + 1] }); i += 2; continue;
       }
@@ -207,7 +324,7 @@ function parseLatexTokens(text) {
     if (text[i] === '_') {
       if (text[i + 1] === '{') {
         const b = extractBrace(text, i + 1);
-        if (b) { tokens.push({ type: 'sub', content: b.content }); i += 1 + b.length; continue; }
+        if (b) { tokens.push({ type: 'sub', content: b.content, subTokens: parseLatexTokens(b.content) }); i += 1 + b.length; continue; }
       } else if (i + 1 < text.length && text[i + 1] !== ' ') {
         tokens.push({ type: 'sub', content: text[i + 1] }); i += 2; continue;
       }
@@ -231,7 +348,11 @@ function layoutLatexTokens(tokens, fontSize, charWidthFn) {
       }
       case 'sup': {
         const supSize = fontSize * 0.62;
-        for (const ch of token.content) {
+        // subTokens가 있으면 파싱된 토큰 사용 (LaTeX 명령어 처리됨)
+        const supChars = token.subTokens
+          ? token.subTokens.filter(t => t.type === 'char').map(t => t.char)
+          : [...token.content];
+        for (const ch of supChars) {
           const w = charWidthFn(ch, supSize);
           items.push({ kind: 'char', char: ch, x, y: -fontSize * 0.38, size: supSize, group: 'sup' });
           x += w;
@@ -240,7 +361,10 @@ function layoutLatexTokens(tokens, fontSize, charWidthFn) {
       }
       case 'sub': {
         const subSize = fontSize * 0.62;
-        for (const ch of token.content) {
+        const subChars = token.subTokens
+          ? token.subTokens.filter(t => t.type === 'char').map(t => t.char)
+          : [...token.content];
+        for (const ch of subChars) {
           const w = charWidthFn(ch, subSize);
           items.push({ kind: 'char', char: ch, x, y: fontSize * 0.2, size: subSize, group: 'sub' });
           x += w;
@@ -371,10 +495,17 @@ function createLatexMaskedSvg(rawText, options) {
       fillText.setAttribute('font-family', fontFamily);
       fillText.setAttribute('font-size', `${item.size}`);
       fillText.setAttribute('font-weight', fontWeight);
-      // 작은 글자(위첨자/분수)는 stroke로 두께 보정 -- 본문 대비 가늘어 보이는 현상 방지
-      if (isSmall) {
+      // 작은 글자(위첨자/분수), 유니코드 기호는 stroke로 두께 보정
+      const isHeavySymbol = HEAVY_SYMBOLS.has(item.char);
+      const isSymbol = !isHeavySymbol && BOLD_SYMBOLS.has(item.char);
+      if (isSmall || isSymbol || isHeavySymbol) {
+        const sw = isHeavySymbol
+          ? Math.max(3.6, fontSize * 0.135)
+          : isSymbol && !isSmall
+            ? Math.max(1.2, fontSize * 0.045)
+            : Math.max(0.8, fontSize * 0.03);
         fillText.setAttribute('stroke', color);
-        fillText.setAttribute('stroke-width', `${Math.max(0.8, fontSize * 0.03)}`);
+        fillText.setAttribute('stroke-width', `${sw}`);
         fillText.setAttribute('stroke-linejoin', 'round');
         fillText.setAttribute('paint-order', 'stroke');
       }
@@ -427,12 +558,12 @@ function createLatexMaskedSvg(rawText, options) {
       const lx2 = paddingX + item.x2;
       const ly = baseline + item.y;
 
-      // 보이는 선
+      // 보이는 선 (NanumPen 필기 두께에 맞춤)
       const visLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       visLine.setAttribute('x1', `${lx1}`); visLine.setAttribute('y1', `${ly}`);
       visLine.setAttribute('x2', `${lx2}`); visLine.setAttribute('y2', `${ly}`);
       visLine.setAttribute('stroke', color);
-      visLine.setAttribute('stroke-width', `${Math.max(1.5, fontSize * 0.04)}`);
+      visLine.setAttribute('stroke-width', `${Math.max(2.5, fontSize * 0.065)}`);
       visLine.setAttribute('stroke-linecap', 'round');
       maskedGroup.appendChild(visLine);
 
@@ -441,7 +572,7 @@ function createLatexMaskedSvg(rawText, options) {
       maskLine.setAttribute('x1', `${lx1}`); maskLine.setAttribute('y1', `${ly}`);
       maskLine.setAttribute('x2', `${lx2}`); maskLine.setAttribute('y2', `${ly}`);
       maskLine.setAttribute('stroke', 'white');
-      maskLine.setAttribute('stroke-width', `${Math.max(3, fontSize * 0.08)}`);
+      maskLine.setAttribute('stroke-width', `${Math.max(4, fontSize * 0.1)}`);
       maskLine.setAttribute('stroke-linecap', 'round');
       maskLine.style.opacity = '0';
       maskLine.style.visibility = 'hidden';

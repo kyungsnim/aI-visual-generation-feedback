@@ -33,15 +33,23 @@ export function ensureDefs(svg) {
  */
 export function wrapContent(svg, attrs = {}) {
   const wrapper = createSvgElement('g', attrs);
-  const skip = new Set(['defs', 'style', 'metadata']);
+  const skip = new Set(['defs', 'style', 'metadata', 'text']);
+  const textEls = [];
   const children = Array.from(svg.childNodes);
   for (const child of children) {
     if (child.nodeType !== 1) continue;
     const tag = child.tagName?.toLowerCase();
-    if (skip.has(tag)) continue;
+    if (skip.has(tag)) {
+      if (tag === 'text') textEls.push(child);
+      continue;
+    }
     wrapper.appendChild(child);
   }
   svg.appendChild(wrapper);
+  // text는 필터 바깥에 배치 (블러 방지)
+  for (const t of textEls) {
+    svg.appendChild(t);
+  }
   return wrapper;
 }
 

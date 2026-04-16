@@ -22,6 +22,12 @@ import('./effects/svg/crayon-effect.js')
   .then((mod) => { applyCrayonEffect = mod.applyCrayonEffect; })
   .catch((err) => { console.warn('[Crayon] effect load failed:', err.message); });
 
+// sqrt DOM 변환
+let convertSqrtToSVG = null;
+import('./effects/nanumpen-effect/nanumpen-sqrt.js')
+  .then((mod) => { convertSqrtToSVG = mod.convertSqrtToSVG; })
+  .catch((err) => { console.warn('[Sqrt] effect load failed:', err.message); });
+
 const _isNanumPen = (layer) => {
   const family = layer?.properties?.textDocument?.fontFamily || '';
   return /nanumpen/i.test(family);
@@ -405,6 +411,12 @@ export class FeedbackRuntime {
     el.textContent = content;
     el.dataset.behavior = behavior;
     el.dataset.fullText = content;
+
+    // \sqrt{...} 포함 시 DOM 기반 루트 기호로 변환
+    if (content.includes('\\sqrt{') && convertSqrtToSVG) {
+      el.innerHTML = content;
+      convertSqrtToSVG(el, color);
+    }
 
     // 나눔펜 behavior면 나중에 _onFrame에서 syncNanumPenAnimation 호출
     if (behavior === 'NanumPen') {

@@ -527,5 +527,17 @@
       800.0,
       600.0
     ]
+  },
+  {
+    "footage_id": "SVG_031",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "이차함수 그래프. 꼭짓점이 (0, 3)이고, 아래로 열린 포물선. x축과 y축이 교차함.",
+    "format": "svg",
+    "link": "/Users/mac/Library/Mobile Documents/com~apple~CloudDocs/Projects/ai-viz-system-feedback/data/output/2026-04-16/21-02-13/footage/svg/SVG_031.svg",
+    "size": [
+      800.0,
+      600.0
+    ]
   }
 ]
