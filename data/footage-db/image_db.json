@@ -1,0 +1,860 @@
+[
+  {
+    "footage_id": "IMG_OBJ_001",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "은색 금속 잠수함. 프로펠러, 잠망경, 유리창 3개. 회색 단색 배경, 사실적 질감.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_001.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_002",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "작은 카툰 스타일 잠수함. 베이지 톤 배경, 둥근 형태, 프로펠러와 잠망경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_002.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_003",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "파란 금속 잠수함. 둥근 몸체, 큰 유리창 2개, 잠망경. 회색 배경, 빈티지 느낌.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_003.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_004",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "석재 분수대. 물줄기 3개가 포물선을 그리며 솟아오르는 모습. 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_004.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_005",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "골동품 나침반. 황동 프레임, 나무 받침, 방위 눈금. 흰 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_005.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_006",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "치킨 누들 수프 그릇. 당근, 셀러리, 면이 들어 있고 김이 피어오르는 모습. 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_006.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_007",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "은색 볼링공. 금속 질감, 구멍 3개. 회색 배경, 사실적 렌더링.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_007.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_008",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "은색 금속 로켓. 날개 달린 소형 로켓, 비스듬히 날아가는 포즈. 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_008.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_009",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "야구공. 흰색 가죽, 빨간 실밥. 베이지 배경, 클로즈업.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_009.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_010",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "미래형 수류탄. 검정 몸체, 파란 LED 발광, 안전핀. 베이지 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_010.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_011",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "노란색 장난감 대포 탱크. 캐터필러 바퀴, 큰 포신. 베이지 배경, 카툰 스타일.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_011.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_012",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "불꽃 철구. 금속 구체가 불꽃을 내뿜으며 날아가는 모습. 회색 배경, 포물선 운동 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_012.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_013",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "금은 엠블럼 문장. 사자 머리 2개, 다이아몬드, 날개, 기어 장식. 베이지 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_013.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_014",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "흙 경단. 쇠똥구리가 만든 둥근 흙공. 회색 배경, 사실적 질감.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_014.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_015",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "나무 새총. Y자형 나무 손잡이, 가죽 주머니, 고무줄. 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_015.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_016",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "나무 상자에 담긴 과일. 빨간 사과 5개, 초록 배 3개. 회색 배경, 분류/세기 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_016.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_017",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "나무 상자에 담긴 과일. 빨간 사과와 초록 배. 투명 배경 버전, 분류/세기 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_017.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_018",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "게임 컨트롤러. 진회색+주황 배색, 조이스틱 2개, ABXY 버튼, 방향키. 흰 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_018.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_019",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "클래식 수류탄. 녹색 금속 몸체, 격자 패턴, 안전핀. 베이지 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_019.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_020",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "수프 냄비와 요리 도구 세트. 설탕, 소금, 계산기, 거품기, 노트에 수식. 회색 배경, 사칙연산 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_020.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_OBJ_021",
+    "footage_type": "image",
+    "kind": "object",
+    "description": "도수분포표와 신발 더미. 다양한 색상의 운동화 위에 막대그래프가 그려진 두루마리. 베이지 배경, 통계 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_OBJ_021.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_001",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "농구장에서 농구공이 포물선을 그리며 골대로 향하는 장면. 관중석에 환호하는 사람들. 이차함수 포물선 설명용.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_001.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_002",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "신데렐라 캐릭터. 부엌 바닥에 앉아 물걸레질하는 소녀, 벽난로 앞, 빛줄기. 동화 일러스트.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_002.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_003",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "책상 위에 알록달록한 구슬이 가득한 장면. 아이 손이 구슬을 집고 있고, 고양이가 옆에 누워 있음. 세기/분류 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_003.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_004",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "카툰 쇠똥구리가 큰 흙 경단을 밀고 있는 장면. 힘을 주며 밀어내는 모습, 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_004.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_005",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "쇠똥구리가 경단을 밀고 있는 장면. 사실적 스타일, 옆에서 본 구도, 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_005.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_006",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "보물섬 지도. 컬러풀한 섬 위에 빨간 직선이 두 점을 잇고 있는 모습. 거리/좌표 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_006.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_007",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "빈티지 보물섬 지도. 낡은 종이 위 빨간 직선이 두 점을 대각선으로 연결. 거리/좌표 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_007.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_008",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "인형뽑기 기계. 큰 곰 인형이 중앙에 있고 다양한 봉제 인형들로 가득 찬 모습. 아케이드 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_008.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_009",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "공원 분수와 칠판. 분수 물줄기가 포물선을 그리고, 옆 칠판에 y=ax² 그래프. 이차함수 실생활 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_009.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_010",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "야구장에서 야구공이 포물선을 그리며 과녁을 맞히는 장면. 잔디밭, 석양 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_010.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_011",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "노란 대포 탱크. 캐터필러 바퀴, 포신이 정면을 향한 모습. 베이지 배경, 포물선 운동 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_011.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_012",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "농구장에서 농구공이 포물선을 그리며 골대에 들어가는 순간. 관중 환호, 조명 빛남.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_012.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_013",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "사막에서 대포가 포탄을 발사해 로봇 표적을 맞히는 장면. 포물선 궤적, 바위 협곡 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_013.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_014",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "쇠똥구리가 흙 경단 위에 올라앉은 장면. 사실적 렌더링, 회색 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_014.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_015",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "두루마리 보물 지도 위에 삼각형과 SHORTCUT 표시. 나침반, 자. 최단거리/삼각형 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_015.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_016",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "워터파크 슬라이드. 소년이 노란 워터슬라이드를 타고 내려오는 장면. 포물선 곡선, 여름 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_016.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_017",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "쇠똥구리 굴 앞에 흙 경단이 놓인 사막 장면. 나무, 건조한 땅, 자연 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_017.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_018",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "농구공이 골대 네트에 들어가는 순간 클로즈업. 전광판에 점수 표시, 관중 환호.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_018.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_019",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "농구 드리블 직전 장면. 선수 시점에서 바닥의 농구공을 내려다보는 구도, 관중석 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_019.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_020",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "귀여운 로봇이 불꽃 포탄을 포물선으로 발사하는 장면. 회색 배경, 포물선 운동 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_020.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_021",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "책상 위 스케줄러 노트와 스마트폰. 캘린더 앱, 연필, 지우개, 화분. 시간/일정 관리 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_021.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_BG_001",
+    "footage_type": "image",
+    "kind": "background",
+    "description": "현수교와 이차함수 수식. 다리 케이블이 포물선을 그리며 y=ax² 수식이 표시된 배경. 석양, 바다.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_BG_001.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_BG_002",
+    "footage_type": "image",
+    "kind": "background",
+    "description": "잠수함 내부 계기판. 스팀펑크 스타일 압력계, 톱니바퀴, 둥근 창문. 황동 질감 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_BG_002.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_BG_003",
+    "footage_type": "image",
+    "kind": "background",
+    "description": "금문교 전경. 빨간 현수교, 샌프란시스코 스카이라인, 석양. 포물선/이차함수 실생활 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_BG_003.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_BG_004",
+    "footage_type": "image",
+    "kind": "background",
+    "description": "정원 분수. 석재 분수대에서 물줄기가 포물선을 그리며 솟는 모습. 햇빛, 나무, 꽃밭 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_BG_004.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_001",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "도수분포표 클립보드. Frequency Distribution Table, 정(正)자 체크, 막대그래프 스케치. 통계 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_001.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_002",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "신발 사이즈별 진열대. 230mm~280mm 구간별로 정리된 운동화, 옆에 막대그래프 차트. 도수분포 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_002.png",
+    "size": [
+      1408,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_003",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "교실 안 시간 표시. 책상과 의자 사이에 네온 색상으로 시간(1h 45m, 4h 5m 등)이 떠 있는 모습. 시간 계산 소재.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_003.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_004",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "E-O-R 개념 다이어그램. 화자(Ego), 대상(Object), 반응(Reaction) 세 요소가 화살표로 연결된 구조. 어두운 배경, 3D 캐릭터와 아이콘.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_004.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_005",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "감상 vs 체계적 접근 비교 인포그래픽. 왼쪽 감상(X 표시), 오른쪽 함수·정답·시간 확보 체계(체크 표시). 어두운 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_005.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_006",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "피타고라스 수 인포그래픽. 3-4-5, 5-12-13, 8-15-17 세 직각삼각형이 투명 유리 질감으로 표현. 어두운 배경.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_006.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_007",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "미토콘드리아로 포도당과 산소가 들어가고, ATP 에너지와 이산화탄소, 물이 배출되는 과정을 보여주는 인포그래픽.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_007.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_008",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "광합성의 과정 도식. 식물의 잎(엽록체)으로 이산화탄소, 물, 빛 에너지가 들어가고 포도당과 산소가 나오는 흐름을 보여주는 다이어그램.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_008.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_009",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "광합성과 세포호흡 과정이 완벽한 순환을 이루는 모습을 보여주는 인포그래픽. 식물의 결과물과 동물의 결과물이 서로에게 재료로 제공되는 역반응 구조를 명확한 화살표 흐름으로 도해함.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_009.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_010",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "광합성과 세포호흡이 서로 꼬리를 무는 순환 구조를 화살표로 보여주는 인포그래픽 다이어그램",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_010.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_011",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "롤러코스터 트랙의 전체 모습을 보여주는 인포그래픽. 첫 번째 언덕의 최고점, 가파른 하강 구간, 바닥 부분의 최저점이 명확히 구분되어 나타남.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_011.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_012",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "롤러코스터 트랙의 전체 모습을 보여주는 인포그래픽. 높낮이 변화를 명확히 도식화함.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_012.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_013",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "롤러코스터 트랙의 첫 번째 언덕 최고점, 하강 구간, 최저점이 명확히 구분된 전체 모습 인포그래픽.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_013.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_022",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "지도 위에 삼각형과 대각선 지름길(SHORTCUT)이 표시되어 대각선이 최단 거리임을 직관적으로 보여주는 일러스트 이미지.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_022.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_023",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "고대 이집트인들이 3, 4, 5 비율로 매듭이 지어진 밧줄을 당겨 직각을 만들며 피라미드를 건축하는 모습을 담은 일러스트",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_023.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_ILL_024",
+    "footage_type": "image",
+    "kind": "illustration",
+    "description": "손가락 끝에서 삼각형 모양의 물체가 마법처럼 완벽하게 균형을 잡고 떠 있는 모습의 일러스트.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_ILL_024.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_014",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "삼각형 모양의 피자가 무게중심을 지나는 세 중선에 의해 6등분으로 나뉘어 있는 도식.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_014.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_015",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "삼각형 모양의 피자가 세 꼭짓점에서 무게중심으로 연결된 선에 의해 3등분으로 나뉘어 있는 도식.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_015.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_BG_005",
+    "footage_type": "image",
+    "kind": "background",
+    "description": "조선 시대 단종의 유배지인 청령포의 어스름한 밤 풍경. 소나무 숲과 안개가 자욱하게 낀 쓸쓸하고 외로운 분위기를 연출하는 배경 이미지.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_BG_005.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "IMG_INFO_016",
+    "footage_type": "image",
+    "kind": "infographic",
+    "description": "구의 겉껍질이 조각나면서, 동일한 반지름을 가진 4개의 원 안을 가득 채우는 모습을 보여주는 인포그래픽.",
+    "format": "png",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/image/IMG_INFO_016.png",
+    "size": [
+      1376,
+      768
+    ],
+    "duration_seconds": null
+  }
+]

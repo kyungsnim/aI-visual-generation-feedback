@@ -1,0 +1,483 @@
+[
+  {
+    "footage_id": "SVG_GRPH_001",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "이차함수와 일차함수 그래프. 좌표평면 위에 포물선과 직선이 교차하는 모습. 함수의 교점, 그래프 해석 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GRPH_001.svg",
+    "size": [
+      600.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_STAT_001",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "줄기와 잎 그림. 데이터를 줄기(십의 자리)와 잎(일의 자리)으로 나누어 표현한 통계 그래프. 자료 정리 및 분포 파악 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_STAT_001.svg",
+    "size": [
+      400.0,
+      350.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_001",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "정십이면체 겨냥도. 정오각형 12개로 이루어진 정다면체의 3D 겨냥도. 입체도형의 구조, 꼭짓점, 모서리 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_001.svg",
+    "size": [
+      500.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_002",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "직육면체 일부. 직육면체의 전개도 또는 부분 도형. 면, 모서리, 꼭짓점 관계 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_002.svg",
+    "size": [
+      600.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_DIA_001",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "합여집합의 부분집합 벤 다이어그램. 두 집합의 합집합과 부분집합 관계를 시각적으로 표현. 집합 연산, 포함 관계 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_DIA_001.svg",
+    "size": [
+      900.0,
+      350.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_003",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "피타고라스의 정리 직각삼각형 도해. 3:4:5 직각삼각형과 빗변 위의 수선 분해를 보여주는 기하 도형. 피타고라스 정리의 원리와 직각삼각형 변의 관계 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_003.svg",
+    "size": [
+      800.0,
+      400.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_004",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "피타고라스의 정리 넓이 증명 도형. 직각삼각형의 각 변 위에 정사각형을 그려 넓이 관계(a²+b²=c²)를 시각적으로 증명하는 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_004.svg",
+    "size": [
+      600.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_005",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "피타고라스의 정리 증명 문제. 직각삼각형 세 변 위의 정사각형 넓이 중 미지수(?)를 구하는 문제 도형. 36과 100이 주어지고 나머지를 구하는 형태.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_005.svg",
+    "size": [
+      600.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_006",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "피타고라스의 정리 실생활 적용 - 미끄럼틀. 높이, 바닥 길이, 빗변(미끄럼틀)으로 구성된 직각삼각형. 실생활에서 피타고라스 정리를 활용하는 예시 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_006.svg",
+    "size": [
+      600.0,
+      400.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_007",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "피타고라스의 정리 실생활 적용 - 건물과 사다리. 12m 건물에 5m 거리에서 사다리를 기대었을 때 사다리 길이(?)를 구하는 문제 도형. 실생활 피타고라스 정리 활용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_007.svg",
+    "size": [
+      600.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_GEO_008",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "피타고라스의 정리 피타고라스 수 세 쌍. 3:4:5, 5:12:13, 8:15:17 직각삼각형을 크기별로 나란히 배치한 도형. 대표적인 피타고라스 수(트리플) 설명용 소재.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_GEO_008.svg",
+    "size": [
+      800.0,
+      400.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_001",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "3:4:5, 5:12:13, 8:15:17 비율을 가진 직각삼각형 3개가 나란히 배치된 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_001.svg",
+    "size": [
+      800.0,
+      400.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_002",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "직각삼각형의 세 변과 직각 표시가 있는 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_002.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_003",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "한 변이 (a+b)인 큰 정사각형 안에 직각삼각형 4개가 배치된 도형. 처음엔 빗변 c로 이루어진 빈 사각형 c²이 있고, 삼각형을 재배치하면 a²과 b² 크기의 두 사각형 빈 공간으로 바뀌는 과정을 보여주는 기하학적 증명 다이어그램.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_003.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_004",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "직육면체의 겨냥도로 입체 도형을 나타내는 기하 도형. 피타고라스 정리를 입체로 확장하는 개념 설명용.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_004.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_005",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "직각삼각형의 각 변 위에 정사각형을 그려 넓이 관계를 보여주는 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_005.svg",
+    "size": [
+      800.0,
+      800.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_006",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "밑변 3, 높이 4, 빗변 5인 직각삼각형 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_006.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_007",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "직육면체 겨냥도. 입체 도형으로 피타고라스 정리를 확장하는 개념 설명용.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_007.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_008",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "삼각형 안에 중선이 그어져 있고, 무게중심 G를 기준으로 꼭짓점 쪽과 변 쪽의 길이가 2:1로 나뉘는 것을 직관적으로 보여주는 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_008.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_009",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "평행사변형의 두 대각선이 서로를 이등분하는 모습을 그린 기하 도형. 대각선에 의해 나누어진 두 개의 삼각형과 대각선의 절반이 각 삼각형의 중선 역할을 하는 것이 명확히 표시된 다이어그램.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_009.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_010",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "삼각형의 무게중심(G)을 지나는 3개의 중선, 꼭짓점부터 무게중심까지의 2:1 비율, 6등분된 삼각형의 면적이 직관적으로 표시된 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_010.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_011",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "삼각형의 한 꼭짓점에서 마주 보는 변의 가운데 점(중점)으로 선을 그은 중선을 보여주는 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_011.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_012",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "무게중심을 지나는 평행선이 그어져 있고, 그로 인해 만들어진 모래시계 모양의 두 삼각형이 2:1 닮음비를 가지는 것을 도식화한 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_012.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_013",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "삼각형의 세 꼭짓점에서 각각 대변의 중점으로 그은 세 개의 중선이 한 점 G에서 만나는 모습을 보여주는 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_013.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_014",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "반구의 기하 도형. 둥근 곡면 부분과 잘린 단면(밑면의 원)이 명확히 선과 색상으로 구분된 형태.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_014.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_015",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원기둥 안에 구가 내접하여 꽉 끼어 있는 기하 도형. 구의 중심과 반지름 r, 그리고 원기둥의 높이가 2r임이 명확하게 표시되어 있음.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_015.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_016",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "반지름과 높이 비율이 맞는 원기둥 내부에 구가 꽉 차게 들어있는 2D 기하 도형. 점선과 화살표로 반지름 r과 높이 2r을 직관적으로 표시.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_016.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_017",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "원기둥 안에 구와 원뿔이 꼭 맞게 들어가 있는 기하 도해. 1:2:3 부피 비율 표시.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_017.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_018",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면의 x축과 y축 다이어그램. 각 축 위에 점이 찍혀 있고, 원점이 명확하게 표시되어 축의 특징을 보여주는 기하 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_018.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_019",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "y=3x-6 일차함수 그래프가 좌표평면 위에 그려진 다이어그램. x절편 (2,0)과 y절편 (0,-6)의 좌표가 축 위에 점으로 명확히 표시된 도형.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_019.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_020",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에 원형 그래프와 수평선 그래프가 그려져 있고, 두 그래프를 각각 가로지르는 수직선이 그어져 교점의 개수를 비교하는 도해.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_020.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_021",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에서 기울기가 같고 위치가 다른 두 개의 평행한 직선 기하 도형. 절대 만나지 않음을 시각적으로 보여줌.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_021.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_022",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에서 두 직선이 정확히 90도로 직교하는 기하 도형. 교차점에 직각 표시가 명확히 있음.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_022.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_023",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에 포물선(곡선)과 직선이 그려진 모습. 함수의 그래프 판별을 설명하기 위한 도해.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_023.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_024",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에 원형 그래프와 수평선 그래프가 그려져 있고, 두 그래프를 각각 가로지르는 수직선이 그어져 교점의 개수를 비교하는 도해. 원은 두 점에서 만나고 수평선은 한 점에서 만나는 모습이 명확히 표시됨.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_024.svg",
+    "size": [
+      800.0,
+      500.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_025",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에서 직선의 x변화량과 y변화량을 나타내는 수평선과 수직선을 직각삼각형 모양으로 보여주는 도해. 기울기(Slope)의 개념인 Rise over Run을 시각화.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_025.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  },
+  {
+    "footage_id": "SVG_026",
+    "footage_type": "svg",
+    "kind": null,
+    "description": "좌표평면 위에 x절편(6,0)과 y절편(0,4) 두 점이 찍혀 있고 이를 연결하는 직선이 그려진 그래프 도해. 절편을 이용한 그래프 작성을 시각화.",
+    "format": "svg",
+    "link": "https://test-seomjae-admin-v3.s3.ap-northeast-2.amazonaws.com/assets/footage/svg/SVG_026.svg",
+    "size": [
+      800.0,
+      600.0
+    ],
+    "duration_seconds": null
+  }
+]

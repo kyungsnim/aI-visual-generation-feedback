@@ -20,6 +20,7 @@ def build_bundle(
     feedback: dict[str, Any],
     tts_results: dict[str, dict[str, Any]],
     compositions: list[dict[str, Any]],
+    footage_items: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """aeProjectBundle/v1alpha1 형식의 최종 번들을 조립한다.
 
@@ -28,6 +29,7 @@ def build_bundle(
         feedback: S3 출력 (overall_assessment, comps)
         tts_results: S4 출력 (marker_id -> TTS 결과)
         compositions: S5에서 빌드한 comp별 데이터 (layers, markers, duration)
+        footage_items: S2.5에서 생성된 시각 자료 FootageItem 목록
 
     Returns:
         aeProjectBundle 형식 dict
@@ -42,6 +44,10 @@ def build_bundle(
             "size": [ingest.get("original_width", 0), ingest.get("original_height", 0)],
         },
     ]
+
+    # 시각 자료 footage items (SVG/이미지)
+    if footage_items:
+        items.extend(footage_items)
 
     bundle = {
         "schemaVersion": "aeProjectBundle/v1alpha1",
