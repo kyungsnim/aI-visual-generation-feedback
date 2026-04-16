@@ -29,7 +29,6 @@ from .text_factory import (
     split_text_to_layers, estimate_multiline_height,
 )
 from .timing import compute_comp_timing, compute_comp_duration
-from .blur_factory import make_blur_copy
 from .bundle_builder import build_bundle, build_composition
 
 log = logging.getLogger(__name__)
@@ -327,10 +326,6 @@ def _build_layers_for_marker(
         idx -= len(line_layers)
 
         placed_text_bboxes.append({"x": text_x, "y": text_y, "w": text_w, "h": text_h})
-
-    # --- 4. 모든 원본 레이어에 대해 blur 복사본을 뒤에 추가 ---
-    blur_copies = [make_blur_copy(lyr) for lyr in layers]
-    layers.extend(blur_copies)
 
     return layers
 

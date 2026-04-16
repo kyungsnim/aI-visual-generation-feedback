@@ -38,21 +38,36 @@ _COMP_TAIL_PADDING = 1.5
 _TTS_TAIL_PADDING = 1.0  # TTS 오디오 끝이 잘리지 않도록 여유 시간
 _TEXT_GAP = 40
 
-# 피드백 타입별 색상
-_COLORS = {
-    "praise": "#59E104",       # 잘한 것
-    "correct": "#59E104",
-    "correction": "#EB4767",   # 틀린 것
-    "incorrect": "#EB4767",
-    "continuation": "#4772EB", # 해설
-    "solution_continuation": "#4772EB",
-}
+# 피드백 타입별 색상 -- config.json의 text 설정에서 로드
+def _load_feedback_colors() -> dict[str, str]:
+    """테마에서 피드백 타입별 색상을 로드한다."""
+    from pipeline.config import THEME_DIR
+    config_path = THEME_DIR / "feedback" / "config.json"
+    comment_color = "#4CAF50"
+    correction_color = "#EF5350"
+    continuation_color = "#42A5F5"
+    if config_path.exists():
+        import json
+        cfg = json.loads(config_path.read_text(encoding="utf-8")).get("text", {})
+        comment_color = cfg.get("comment", {}).get("color", comment_color)
+        correction_color = cfg.get("correction", {}).get("color", correction_color)
+        continuation_color = cfg.get("continuation", {}).get("color", continuation_color)
+    return {
+        "praise": comment_color,
+        "correct": comment_color,
+        "correction": correction_color,
+        "incorrect": correction_color,
+        "continuation": continuation_color,
+        "solution_continuation": continuation_color,
+    }
+
+_COLORS = _load_feedback_colors()
 
 def _get_color(feedback_type: str, assessment: str = "") -> str:
     """피드백 타입/assessment에 따른 색상."""
     if assessment in _COLORS:
         return _COLORS[assessment]
-    return _COLORS.get(feedback_type, "#59E104")
+    return _COLORS.get(feedback_type, _COLORS.get("praise", "#519755"))
 
 
 def _build_student_image_layer(transform: StageTransform) -> dict[str, Any]:
@@ -324,7 +339,7 @@ def _build_solution_comp(
                     f"lyr.txt.{sol_id}-L{si+1}" if len(sentences) > 1 else f"lyr.txt.{sol_id}",
                     sentence,
                     base_x, current_y,
-                    color="#4772EB",
+                    color=_COLORS.get("continuation"),
                     in_point=step_start + si * 0.15,
                     out_point=9999.0,
                     index=idx,

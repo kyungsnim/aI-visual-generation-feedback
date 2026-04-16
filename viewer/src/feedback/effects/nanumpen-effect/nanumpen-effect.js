@@ -363,6 +363,7 @@ function createLatexMaskedSvg(rawText, options) {
       const scale = item.size / 55;
 
       // 보이는 텍스트
+      const isSmall = item.group !== 'main';
       const fillText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       fillText.setAttribute('x', `${cx}`);
       fillText.setAttribute('y', `${cy}`);
@@ -370,6 +371,13 @@ function createLatexMaskedSvg(rawText, options) {
       fillText.setAttribute('font-family', fontFamily);
       fillText.setAttribute('font-size', `${item.size}`);
       fillText.setAttribute('font-weight', fontWeight);
+      // 작은 글자(위첨자/분수)는 stroke로 두께 보정 -- 본문 대비 가늘어 보이는 현상 방지
+      if (isSmall) {
+        fillText.setAttribute('stroke', color);
+        fillText.setAttribute('stroke-width', `${Math.max(0.8, fontSize * 0.03)}`);
+        fillText.setAttribute('stroke-linejoin', 'round');
+        fillText.setAttribute('paint-order', 'stroke');
+      }
       fillText.textContent = item.char;
       maskedGroup.appendChild(fillText);
 
@@ -387,6 +395,7 @@ function createLatexMaskedSvg(rawText, options) {
       charMaskFills.push({ charIndex: charIdx, node: charFill });
 
       // 스트로크 데이터
+      const localStrokeWidth = clamp(item.size * 0.2, 1.6, 42);
       if (item.char !== ' ' && MERGED_STROKE_DATA[item.char]?.strokes?.length) {
         const sd = MERGED_STROKE_DATA[item.char];
         const skeletonW = sd.width * scale;
@@ -399,7 +408,7 @@ function createLatexMaskedSvg(rawText, options) {
           path.setAttribute('transform', `translate(${cx + xCorr}, ${yCorr}) scale(${scale})`);
           path.setAttribute('fill', 'none');
           path.setAttribute('stroke', 'white');
-          path.setAttribute('stroke-width', String(strokeWidth / scale));
+          path.setAttribute('stroke-width', String(localStrokeWidth / scale));
           path.setAttribute('stroke-linecap', 'round');
           path.setAttribute('stroke-linejoin', 'round');
           path.style.opacity = '0';
