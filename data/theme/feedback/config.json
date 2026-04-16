@@ -1,0 +1,75 @@
+{
+  "stageBgColor": "#FFFFFF",
+  "imagePlacement": {
+    "maxWidthRatio": 0.65,
+    "paddingTop": 40,
+    "paddingBottom": 40,
+    "paddingLeft": 40
+  },
+  "annotation": {
+    "xMark": {
+      "color": "#E53935",
+      "strokeWidth": 4,
+      "size": 30
+    },
+    "checkmark": {
+      "color": "#43A047",
+      "strokeWidth": 4,
+      "size": 28
+    },
+    "circle": {
+      "color": "#E53935",
+      "strokeWidth": 3,
+      "fillOpacity": 0
+    },
+    "underline": {
+      "color": "#E53935",
+      "strokeWidth": 3
+    },
+    "arrow": {
+      "color": "#757575",
+      "strokeWidth": 2,
+      "headSize": 8
+    },
+    "border": {
+      "strokeWidth": 2,
+      "padding": 6,
+      "color": "#E53935"
+    }
+  },
+  "text": {
+    "comment": {
+      "fontFamily": "NanumPen",
+      "fontSize": 50,
+      "color": "#333333"
+    },
+    "correction": {
+      "fontFamily": "NanumPen",
+      "fontSize": 50,
+      "color": "#1565C0"
+    },
+    "continuation": {
+      "fontFamily": "NanumPen",
+      "fontSize": 50,
+      "color": "#2E7D32"
+    }
+  },
+  "eraserWipe": {
+    "type": "eraser_wipe",
+    "duration": 1.2,
+    "sweepCount": 6,
+    "brushSize": 180,
+    "eraseColor": [255, 255, 255],
+    "easing": "bezier"
+  },
+  "blur": {
+    "blurriness": 8,
+    "opacity": 60
+  },
+  "timing": {
+    "markAppearDuration": 0.5,
+    "textTypeDuration": 0.8,
+    "gapBetweenItems": 0.5,
+    "praiseHoldDuration": 2.0
+  }
+}

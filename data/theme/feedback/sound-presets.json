@@ -1,0 +1,11 @@
+{
+  "basePath": "/assets/soundsfx/",
+  "annotationSfx": {
+    "checkmark": "check_mark_effect/check_mark_effect.mp3",
+    "x_mark": "cancel_out_effect/cancel_out_effect.mp3",
+    "circle": "circle_mark_effect/circle_mark_effect.mp3",
+    "underline": "straight_highlight_swipe/straight_highlight_swipe.mp3",
+    "text_appear": "pop/pop.mp3",
+    "eraser_wipe": "eraser_wipe/eraser_wipe.mp3"
+  }
+}

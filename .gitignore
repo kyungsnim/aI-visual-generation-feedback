@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+
+data/output/
+
+dev.env
+.env
+.env.*
+*.key
+credentials*
+
+.DS_Store
+.claude/

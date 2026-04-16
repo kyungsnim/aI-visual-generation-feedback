@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHALK FEEDBACK</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:         #060608;
+      --bg-surface: #0c0e10;
+      --bg-panel:   #0a0c0e;
+      --bg-card:    #101214;
+      --green:      #00ff88;
+      --green-dim:  #00cc6a;
+      --green-lo:   rgba(0,255,136,0.08);
+      --green-mid:  rgba(0,255,136,0.20);
+      --green-glow: rgba(0,255,136,0.35);
+      --text:       #e2e8e4;
+      --text-dim:   #5a6660;
+      --text-mute:  #3a4440;
+      --border:     #1a1e1c;
+      --border-hi:  #252a28;
+      --sans:       'Inter', -apple-system, sans-serif;
+      --mono:       'JetBrains Mono', 'Menlo', monospace;
+      --radius:     8px;
+      --radius-sm:  5px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* -- Layout: lecture와 동일한 3-row 그리드 -- */
+    #app {
+      display: grid;
+      grid-template-rows: 1fr auto auto;
+      grid-template-columns: 240px 1fr;
+      height: 100vh;
+    }
+
+    /* -- Side Panel -- */
+    #upload-area {
+      grid-row: 1 / 4;
+      grid-column: 1;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .side-title {
+      padding: 16px 16px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .side-title .accent {
+      color: var(--green);
+    }
+
+    .side-content {
+      flex: 1;
+      padding: 8px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .upload-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed var(--border-hi);
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: rgba(0,255,136,0.02);
+    }
+    .upload-dropzone:hover,
+    .upload-dropzone.dragover {
+      border-color: var(--green-dim);
+      background: var(--green-lo);
+      box-shadow: 0 0 30px rgba(0,255,136,0.08);
+    }
+    .upload-dropzone.has-file {
+      border-color: var(--green-dim);
+      background: var(--green-lo);
+    }
+    .upload-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .upload-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 6px;
+      font-family: var(--mono);
+    }
+
+    .upload-btn {
+      padding: 12px 16px;
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+    .upload-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .upload-btn:not(:disabled):hover {
+      background: var(--green-lo);
+      border-color: var(--green-dim);
+      box-shadow: 0 0 12px rgba(0,255,136,0.15);
+    }
+
+    .upload-status {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      min-height: 18px;
+      line-height: 1.5;
+    }
+
+    /* -- Pipeline Progress -- */
+    .pipeline-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-family: var(--mono);
+      transition: all 0.2s;
+    }
+    .progress-row.running {
+      background: var(--green-lo);
+      color: var(--green);
+    }
+    .progress-row.running .progress-time {
+      animation: blink 1s infinite;
+    }
+    .progress-row.done {
+      background: transparent;
+      color: var(--text-dim);
+    }
+    .progress-row.done .progress-name::before {
+      content: '';
+      margin-right: 4px;
+    }
+    .progress-row.done .progress-time {
+      color: var(--green-dim);
+    }
+    .progress-name {
+      font-weight: 500;
+    }
+    .progress-time {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* -- Dev Load (사이드 패널 하단) -- */
+    .side-dev {
+      flex-shrink: 0;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .dev-load-label {
+      display: block;
+      padding: 8px 12px;
+      border: 1px dashed var(--border-hi);
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text-mute);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dev-load-label:hover {
+      border-color: var(--green-dim);
+      color: var(--green-dim);
+    }
+    .dev-hint {
+      font-size: 9px;
+      color: var(--text-mute);
+      text-align: center;
+      margin-top: 4px;
+      font-family: var(--mono);
+    }
+
+    /* -- Viewport (row 1) -- */
+    .viewport {
+      grid-row: 1;
+      grid-column: 2;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 첨삭 시작 버튼 (뷰포트 중앙) */
+    #btn-start {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      padding: 18px 36px;
+      background: var(--bg);
+      color: var(--green);
+      border: 1.5px solid var(--green-dim);
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: all 0.2s;
+      font-family: var(--sans);
+    }
+    #btn-start:hover {
+      background: var(--green-lo);
+      box-shadow: 0 0 30px rgba(0,255,136,0.15);
+      transform: translate(-50%, -50%) scale(1.02);
+    }
+
+    #btn-choice {
+      display: none;
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      gap: 16px;
+    }
+    .choice-btn {
+      padding: 14px 32px;
+      background: var(--bg);
+      border: 1.5px solid;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+      font-family: var(--sans);
+    }
+    .choice-gotit {
+      color: var(--green);
+      border-color: var(--green-dim);
+    }
+    .choice-gotit:hover {
+      background: var(--green-lo);
+      box-shadow: 0 0 20px rgba(0,255,136,0.2);
+    }
+    .choice-help {
+      color: #EB4767;
+      border-color: #EB4767;
+    }
+    .choice-help:hover {
+      background: rgba(235,71,103,0.1);
+      box-shadow: 0 0 20px rgba(235,71,103,0.2);
+    }
+
+    /* 스테이지는 항상 흰색 네모로 표시 */
+    #stage {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+
+    /* -- Controls Bar (row 2) -- lecture의 controls와 동일 위치 -- */
+    .controls {
+      grid-row: 2;
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1px solid var(--border-hi);
+      color: var(--green);
+      font-size: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ctrl-btn:hover {
+      background: var(--green-lo);
+      border-color: var(--green-dim);
+      box-shadow: 0 0 12px rgba(0,255,136,0.15);
+    }
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-label {
+      width: auto;
+      padding: 0 14px;
+      font-size: 10px;
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .ctrl-spacer {
+      flex: 1;
+    }
+
+    .ctrl-nav-info {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      min-width: 60px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    /* -- Marker Strip (row 3) -- lecture의 marker-overlay와 동일 -- */
+    .marker-overlay {
+      grid-row: 3;
+      grid-column: 2;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 20px 10px;
+    }
+
+    .marker-label {
+      font-size: 11px;
+      line-height: 1.5;
+      min-height: 18px;
+      color: var(--text-dim);
+      font-family: var(--mono);
+    }
+    .marker-voice {
+      color: var(--text);
+      margin-right: 16px;
+    }
+    .marker-visual {
+      color: var(--green-dim);
+      font-style: italic;
+    }
+
+    /* -- Layers -- */
+    .layer {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .layer-textlayer {
+      white-space: pre-wrap;
+      word-break: keep-all;
+      line-height: 1.5;
+      overflow: visible;
+    }
+
+    /* -- KaTeX -- */
+    .katex { color: inherit; font-size: 1em; }
+
+    /* -- Scrollbar -- */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-mute); }
+
+    /* -- Coordinate Display -- */
+    .coord-display {
+      position: absolute;
+      z-index: 200;
+      background: rgba(10,12,14,0.85);
+      border: 1px solid var(--green-dim);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--green);
+      pointer-events: none;
+      white-space: nowrap;
+      display: none;
+    }
+
+    /* -- Selection -- */
+    ::selection {
+      background: rgba(0,255,136,0.2);
+      color: var(--green);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Side Panel -->
+    <div id="upload-area">
+      <div class="side-title">CHALK <span class="accent">FEEDBACK</span></div>
+      <div class="side-content" id="side-content"></div>
+      <div class="side-dev">
+        <label class="dev-load-label">
+          DEV: 번들 불러오기
+          <input type="file" id="dev-load-input" accept=".json,image/*" multiple hidden />
+        </label>
+        <div class="dev-hint" id="dev-hint">JSON + 이미지</div>
+      </div>
+    </div>
+
+    <!-- Viewport -->
+    <div class="viewport" id="viewport">
+      <div id="stage"></div>
+      <button id="btn-start">첨삭 시작</button>
+      <div id="btn-choice">
+        <button id="btn-gotit" class="choice-btn choice-gotit">아 알겠다</button>
+        <button id="btn-help" class="choice-btn choice-help">모르겠어</button>
+      </div>
+      <div class="coord-display" id="coord-display"></div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls">
+      <div class="ctrl-spacer"></div>
+      <button class="ctrl-btn" id="btn-prev">&#9664;</button>
+      <button class="ctrl-btn" id="btn-play">&#9654;</button>
+      <span class="ctrl-nav-info" id="nav-info">-</span>
+      <button class="ctrl-btn" id="btn-next">&#9654;</button>
+      <div class="ctrl-spacer"></div>
+    </div>
+
+    <!-- Marker Strip -->
+    <div class="marker-overlay">
+      <div class="marker-label"><span class="marker-voice" id="marker-voice"></span></div>
+      <div class="marker-label"><span class="marker-visual" id="marker-visual"></span></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/feedback-viewer.js"></script>
+</body>
+</html>
