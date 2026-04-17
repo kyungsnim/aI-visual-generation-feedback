@@ -57,6 +57,7 @@ export default defineConfig({
             const stageNames = {
               '1': 'S1 Vision+Ingest',
               '2': 'S2 Feedback',
+              '2.5': 'S2.5 Footage',
               '3': 'S3 Builder',
             };
 
@@ -78,13 +79,13 @@ export default defineConfig({
                 const runDirMatch = trimmed.match(/run_dir=(.+)/);
                 if (runDirMatch) pipelineState.runDir = runDirMatch[1].trim();
 
-                const stageMatch = trimmed.match(/---\s*Stage\s*(\d+)/i);
+                const stageMatch = trimmed.match(/---\s*Stage\s*(\d+(?:\.\d+)?)/i);
                 if (stageMatch) {
                   const name = stageNames[stageMatch[1]] || `Stage ${stageMatch[1]}`;
                   pipelineState.stages.push({ name, status: 'running', seconds: null });
                 }
 
-                const doneMatch = trimmed.match(/S(\d+)\s+done\s+\((\d+\.?\d*)s\)/i);
+                const doneMatch = trimmed.match(/S(\d+(?:\.\d+)?)\s+done\s+\((\d+\.?\d*)s\)/i);
                 if (doneMatch) {
                   const name = stageNames[doneMatch[1]] || `Stage ${doneMatch[1]}`;
                   const entry = pipelineState.stages.find(s => s.name === name);
@@ -134,6 +135,30 @@ export default defineConfig({
           } else {
             res.end(JSON.stringify(pipelineState));
           }
+        });
+
+        // GET /assets/* -- data 디렉토리 파일 서빙 (footage SVG/이미지, 원본 이미지)
+        server.middlewares.use('/assets', (req, res, next) => {
+          if (req.method !== 'GET') return next();
+          const url = new URL(req.url, 'http://localhost');
+          const filePath = path.join(process.cwd(), 'data', url.pathname);
+          if (!fs.existsSync(filePath)) {
+            res.statusCode = 404;
+            res.end('Not Found');
+            return;
+          }
+          const ext = path.extname(filePath).toLowerCase();
+          const mimeTypes = {
+            '.svg': 'image/svg+xml',
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.jpeg': 'image/jpeg',
+            '.webp': 'image/webp',
+            '.json': 'application/json',
+          };
+          res.setHeader('Content-Type', mimeTypes[ext] || 'application/octet-stream');
+          res.setHeader('Access-Control-Allow-Origin', '*');
+          fs.createReadStream(filePath).pipe(res);
         });
 
         // POST /api/upload -- 이미지 파일 업로드 -> data/input에 저장

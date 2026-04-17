@@ -67,5 +67,13 @@
     "textTypeDuration": 0.8,
     "gapBetweenItems": 0.5,
     "praiseHoldDuration": 2.0
+  },
+  "visualAid": {
+    "maxWidth": 500,
+    "maxHeight": 400,
+    "gap": 20
+  },
+  "footageGeneration": {
+    "maxRetries": 3
   }
 }

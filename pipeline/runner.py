@@ -18,6 +18,7 @@ from typing import Any
 from pipeline.config import OUTPUT_DIR
 from pipeline.stages.s01_vision import stage as s01_vision
 from pipeline.stages.s02_feedback import stage as s02_feedback
+from pipeline.stages.s02b_footage import stage as s02b_footage
 from pipeline.stages.s03_builder import stage as s03_builder
 
 log = logging.getLogger(__name__)
@@ -43,6 +44,12 @@ def run_pipeline(*, image_path: str) -> dict[str, Any]:
     t2 = time.time()
     feedback = s02_feedback.run(vision=vision, run_dir=run_dir)
     log.info("S2 done (%.1fs)", time.time() - t2)
+
+    # S2.5: Footage (SVG/이미지 생성)
+    log.info("--- Stage 2.5: Footage ---")
+    t2b = time.time()
+    feedback = s02b_footage.run(vision=vision, feedback=feedback, run_dir=run_dir)
+    log.info("S2.5 done (%.1fs)", time.time() - t2b)
 
     # S3: Builder (TTS + Layer + Bundle)
     log.info("--- Stage 3: Builder ---")

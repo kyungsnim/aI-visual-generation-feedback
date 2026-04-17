@@ -3,6 +3,7 @@
  */
 
 import { evaluateTransform } from '../engine/property-eval.js';
+import { applyCrayonEffect } from '../effects/svg/crayon-effect.js';
 
 /** Cache: src URL → HTMLImageElement (loaded or loading) */
 const _imgCache = new Map();
@@ -190,8 +191,9 @@ export function renderAVLayer(layer, compTime, footageItems = []) {
   applyTransform(el, transform);
 
   // find source footage item (id or itm_id)
+  const lookupId = layer.sourceItemId || layer.source;
   const footage = footageItems.find(
-    f => (f.id || f.itm_id) === layer.sourceItemId
+    f => (f.id || f.itm_id) === lookupId
   );
 
   if (!footage) {
@@ -216,7 +218,10 @@ export function renderAVLayer(layer, compTime, footageItems = []) {
   if (fH) el.style.height = fH + 'px';
 
   const src = footage.link || footage.source || footage.file?.path || '';
-  const kind = deriveMediaKind(footage);
+  // layer id에 "-visual"이 포함되고 src가 .svg로 끝나면 강제 svg 취급
+  const isForceSvg = layer.id?.includes('-visual') && src?.toLowerCase().endsWith('.svg');
+  const kind = isForceSvg ? 'svg' : deriveMediaKind(footage);
+  console.log('[av]', layer.id, 'kind:', kind, 'src:', src?.substring(0, 60), 'forced:', isForceSvg);
 
   // If this src already failed, show placeholder immediately
   if (_failedSrcs.has(src)) {
@@ -249,6 +254,7 @@ export function renderAVLayer(layer, compTime, footageItems = []) {
           svg.removeAttribute('height');
           el.appendChild(svg);
           fitInlineSvgToContent(svg);
+          applyCrayonEffect(svg);
         }
         return el;
       }
@@ -266,11 +272,12 @@ export function renderAVLayer(layer, compTime, footageItems = []) {
 
       // 첫 fetch — 결과를 캐시에 저장
       _svgFetching.add(src);
-      fetch(src, { mode: 'cors' })
-        .then(res => {
-          if (!res.ok) throw new Error(res.status);
-          return res.text();
-        })
+      console.log('[av] fetching SVG:', src);
+      // same-origin 먼저 시도, 실패하면 cors 시도
+      const fetchSvg = (url) =>
+        fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .catch(() => fetch(url, { mode: 'cors' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
+      fetchSvg(src)
         .then(svgText => {
           _svgCache.set(src, svgText);
           _svgFetching.delete(src);
@@ -284,6 +291,7 @@ export function renderAVLayer(layer, compTime, footageItems = []) {
             svg.removeAttribute('height');
             el.appendChild(svg);
             fitInlineSvgToContent(svg);
+            applyCrayonEffect(svg);
           } else {
             throw new Error('no <svg> element');
           }

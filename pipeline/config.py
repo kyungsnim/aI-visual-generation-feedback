@@ -21,6 +21,7 @@ DATA_DIR = ROOT_DIR / "data"
 INPUT_DIR = DATA_DIR / "input"
 OUTPUT_DIR = DATA_DIR / "output"
 THEME_DIR = DATA_DIR / "theme"
+FOOTAGE_DB_DIR = DATA_DIR / "footage-db"
 PROMPTS_DIR = ROOT_DIR / "pipeline" / "prompts"
 
 # -- load env --
@@ -35,6 +36,17 @@ GEMINI_TEMPERATURE: float = float(os.environ["GEMINI_TEMPERATURE"])
 GEMINI_THINKING_LEVEL: str = os.environ["GEMINI_THINKING_LEVEL"]
 GEMINI_TIMEOUT_SECONDS: int = int(os.environ["GEMINI_TIMEOUT_SECONDS"])
 GEMINI_MAX_OUTPUT_TOKENS: int = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "65536"))
+
+# -- Footage 생성 (SVG/이미지) --
+FOOTAGE_LLM_MODEL: str = os.getenv("FOOTAGE_LLM_MODEL", "gemini-3.1-pro-preview")
+FOOTAGE_IMAGE_MODEL: str = os.getenv("FOOTAGE_IMAGE_MODEL", "gemini-3-pro-image-preview")
+
+# -- S3 --
+S3_BUCKET: str = os.getenv("S3_BUCKET", "test-seomjae-admin-v3")
+S3_REGION: str = os.getenv("S3_REGION", "ap-northeast-2")
+S3_FOOTAGE_PREFIX: str = os.getenv("S3_FOOTAGE_PREFIX", "assets/footage")
+AWS_ACCESS_KEY_ID: str = os.getenv("AWS_ACCESS_KEY_ID", "")
+AWS_SECRET_ACCESS_KEY: str = os.getenv("AWS_SECRET_ACCESS_KEY", "")
 
 # -- Typecast TTS --
 TYPECAST_API_TOKEN: str = os.getenv("TYPECAST_API_TOKEN", "")

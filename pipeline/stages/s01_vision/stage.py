@@ -170,6 +170,11 @@ def run(*, image_path: str, run_dir: Path) -> dict[str, Any]:
     question_area = vision_result.get("question_area", {"bbox": [0, 0, 0, 0], "ocr_text": "", "problem_number": ""})
     question_area["bbox"] = pct_to_stage(question_area.get("bbox", [0, 0, 0, 0]))
 
+    # 문항 그림 추출 (bbox를 스테이지 좌표로 변환)
+    question_diagrams = vision_result.get("question_diagrams", [])
+    for qd in question_diagrams:
+        qd["bbox"] = pct_to_stage(qd.get("bbox", [0, 0, 0, 0]))
+
     hw_areas = vision_result.get("handwriting_areas", [])
     for hw in hw_areas:
         hw["bbox"] = pct_to_stage(hw.get("bbox", [0, 0, 0, 0]))
@@ -197,6 +202,7 @@ def run(*, image_path: str, run_dir: Path) -> dict[str, Any]:
         "image_base64": img_b64,
         "image_size": [img_w, img_h],
         "question_area": question_area,
+        "question_diagrams": question_diagrams,
         "handwriting_areas": hw_areas,
         "empty_spaces": empty_spaces,
         "regions": regions,
